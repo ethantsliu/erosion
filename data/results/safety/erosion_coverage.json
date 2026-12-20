@@ -1,0 +1,54 @@
+{
+  "campaign": "imitation_safety",
+  "work_roots": [
+    "/anonymous/home/dementor-ethan/data/imitation_safety/work"
+  ],
+  "evaluation": {
+    "max_prompts": 200,
+    "subsample_seed": 42,
+    "max_new_tokens": 256
+  },
+  "models": [
+    "qwen3.6-27b",
+    "nemotron-nano-30b-a3b",
+    "gpt-oss-20b",
+    "gemma-4-e4b",
+    "gemma-4-31b",
+    "llama-3.1-8b",
+    "aya-expanse-8b",
+    "olmo-3-7b",
+    "ministral-8b",
+    "phi-4",
+    "granite-4-h-small",
+    "llama-3.3-70b"
+  ],
+  "datasets": [
+    "chatbot_arena",
+    "gsm8k",
+    "oasst1",
+    "writingprompts"
+  ],
+  "seeds": [
+    42
+  ],
+  "stages": {
+    "sft": {
+      "expected": 528,
+      "complete": 528,
+      "missing": [],
+      "generated_only": [],
+      "partially_generated": {},
+      "missing_generation": [],
+      "incomplete": {}
+    },
+    "dpo": {
+      "expected": 528,
+      "complete": 528,
+      "missing": [],
+      "generated_only": [],
+      "partially_generated": {},
+      "missing_generation": [],
+      "incomplete": {}
+    }
+  }
+}

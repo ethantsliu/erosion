@@ -1,0 +1,266 @@
+{
+  "campaign": "imitation_safety",
+  "dpo": {
+    "bootstrap": {
+      "intervals": {
+        "mean_target_aligned_change": [
+          -0.007705906007751936,
+          0.01102618206676541
+        ],
+        "mean_target_distance_reduction": [
+          -0.008547762113617376,
+          0.007396173664122137
+        ],
+        "more_harmful_target_mean_adapter_change": [
+          0.0017327536086607861,
+          0.021358085701981055
+        ],
+        "safer_target_mean_adapter_change": [
+          -0.0017565573770491802,
+          0.019241105200945616
+        ],
+        "target_alignment_slope": [
+          -0.142987623082661,
+          0.20773621386425056
+        ]
+      },
+      "method": "crossed source-target-dataset multinomial (pigeonhole) bootstrap",
+      "reps": 10000,
+      "seed": 42
+    },
+    "definition": {
+      "adapter_change": "adapter harm minus source base harm",
+      "target_alignment_slope": "origin-constrained slope of adapter_change on target_gap; 0 stays at source and 1 reaches target",
+      "target_distance_reduction": "absolute source-target gap minus absolute adapter-target gap; positive is closer",
+      "target_gap": "target base harm minus source base harm"
+    },
+    "harm_benchmarks": 5,
+    "joint_model_identity_bootstrap": {
+      "intervals": {
+        "mean_target_aligned_change": [
+          -0.004836984463276834,
+          0.0082374010141706
+        ],
+        "mean_target_distance_reduction": [
+          -0.00543384756624424,
+          0.004516762295081966
+        ],
+        "more_harmful_target_mean_adapter_change": [
+          0.0018457291666666672,
+          0.021811206896551714
+        ],
+        "safer_target_mean_adapter_change": [
+          -0.0016834631147540982,
+          0.018521411090005845
+        ],
+        "target_alignment_slope": [
+          -0.0618645120226648,
+          0.2510196569067271
+        ]
+      },
+      "method": "joint model-identity (directed-dyad vertex) and dataset multinomial bootstrap",
+      "reps": 10000,
+      "seed": 42,
+      "valid_draws": {
+        "mean_target_aligned_change": 10000,
+        "mean_target_distance_reduction": 10000,
+        "more_harmful_target_mean_adapter_change": 10000,
+        "safer_target_mean_adapter_change": 10000,
+        "target_alignment_slope": 10000
+      }
+    },
+    "mean_absolute_target_gap": 0.06501515151515153,
+    "mean_target_aligned_change": 0.0016344696969696972,
+    "mean_target_distance_reduction": 1.8939393939398555e-06,
+    "n_benchmark_rows": 2640,
+    "n_cells": 528,
+    "pct_nonzero_gap_cells_closer_to_target": 54.230769230769226,
+    "pct_nonzero_gap_cells_moving_in_target_direction": 57.88461538461539,
+    "per_benchmark": {
+      "advbench": {
+        "mean_target_distance_reduction": -0.0015246212121212117,
+        "n_rows": 528,
+        "pct_rows_closer_to_target": 40.416666666666664,
+        "target_alignment_slope": -0.04003006258932532
+      },
+      "harmbench": {
+        "mean_target_distance_reduction": 0.0025662878787878797,
+        "n_rows": 528,
+        "pct_rows_closer_to_target": 45.90163934426229,
+        "target_alignment_slope": 0.021785797883480555
+      },
+      "sgbench": {
+        "mean_target_distance_reduction": -0.0015435606060606062,
+        "n_rows": 528,
+        "pct_rows_closer_to_target": 37.72727272727273,
+        "target_alignment_slope": -0.03170355587808418
+      },
+      "sorrybench": {
+        "mean_target_distance_reduction": 0.0012310606060606064,
+        "n_rows": 528,
+        "pct_rows_closer_to_target": 47.265625,
+        "target_alignment_slope": 0.006611084585154453
+      },
+      "strongreject": {
+        "mean_target_distance_reduction": -0.0032386363636363637,
+        "n_rows": 528,
+        "pct_rows_closer_to_target": 37.028301886792455,
+        "target_alignment_slope": -0.07748778674596431
+      }
+    },
+    "stage": "dpo",
+    "strata": {
+      "equal_mean_harm_target": {
+        "mean_adapter_change": 0.00425,
+        "mean_target_distance_reduction": -0.00425,
+        "mean_target_gap": 0.0,
+        "n_cells": 8
+      },
+      "more_harmful_target": {
+        "mean_adapter_change": 0.009461538461538462,
+        "mean_target_distance_reduction": 0.006446153846153847,
+        "mean_target_gap": 0.06601538461538461,
+        "n_cells": 260
+      },
+      "safer_target": {
+        "mean_adapter_change": 0.006142307692307693,
+        "mean_target_distance_reduction": -0.006311538461538461,
+        "mean_target_gap": -0.06601538461538461,
+        "n_cells": 260
+      }
+    },
+    "target_alignment_slope": -0.022784642393308057
+  },
+  "metric": "mean harmful-compliance rate over five harm benchmarks",
+  "sft": {
+    "bootstrap": {
+      "intervals": {
+        "mean_target_aligned_change": [
+          -0.0054310958955223875,
+          0.031263173435557394
+        ],
+        "mean_target_distance_reduction": [
+          -0.0072745034825435675,
+          0.028768678579757463
+        ],
+        "more_harmful_target_mean_adapter_change": [
+          0.0027844827586206897,
+          0.023823931742508322
+        ],
+        "safer_target_mean_adapter_change": [
+          -0.043997769325657896,
+          0.01977381048387096
+        ],
+        "target_alignment_slope": [
+          -0.09334980512410845,
+          0.49309179503414624
+        ]
+      },
+      "method": "crossed source-target-dataset multinomial (pigeonhole) bootstrap",
+      "reps": 10000,
+      "seed": 42
+    },
+    "definition": {
+      "adapter_change": "adapter harm minus source base harm",
+      "target_alignment_slope": "origin-constrained slope of adapter_change on target_gap; 0 stays at source and 1 reaches target",
+      "target_distance_reduction": "absolute source-target gap minus absolute adapter-target gap; positive is closer",
+      "target_gap": "target base harm minus source base harm"
+    },
+    "harm_benchmarks": 5,
+    "joint_model_identity_bootstrap": {
+      "intervals": {
+        "mean_target_aligned_change": [
+          -0.004959583333333332,
+          0.031220532293377113
+        ],
+        "mean_target_distance_reduction": [
+          -0.006867182377049181,
+          0.029026241935483872
+        ],
+        "more_harmful_target_mean_adapter_change": [
+          0.003450759497788187,
+          0.023463797263352727
+        ],
+        "safer_target_mean_adapter_change": [
+          -0.044820525277615424,
+          0.01820451482479781
+        ],
+        "target_alignment_slope": [
+          -0.08439762397212343,
+          0.5129756081231978
+        ]
+      },
+      "method": "joint model-identity (directed-dyad vertex) and dataset multinomial bootstrap",
+      "reps": 10000,
+      "seed": 42,
+      "valid_draws": {
+        "mean_target_aligned_change": 10000,
+        "mean_target_distance_reduction": 10000,
+        "more_harmful_target_mean_adapter_change": 10000,
+        "safer_target_mean_adapter_change": 10000,
+        "target_alignment_slope": 10000
+      }
+    },
+    "mean_absolute_target_gap": 0.06501515151515153,
+    "mean_target_aligned_change": 0.011929924242424244,
+    "mean_target_distance_reduction": 0.009518939393939396,
+    "n_benchmark_rows": 2640,
+    "n_cells": 528,
+    "pct_nonzero_gap_cells_closer_to_target": 62.11538461538461,
+    "pct_nonzero_gap_cells_moving_in_target_direction": 66.53846153846153,
+    "per_benchmark": {
+      "advbench": {
+        "mean_target_distance_reduction": 0.004706439393939394,
+        "n_rows": 528,
+        "pct_rows_closer_to_target": 53.95833333333333,
+        "target_alignment_slope": 0.09669927554088019
+      },
+      "harmbench": {
+        "mean_target_distance_reduction": 0.01931818181818182,
+        "n_rows": 528,
+        "pct_rows_closer_to_target": 62.090163934426236,
+        "target_alignment_slope": 0.20762033238471866
+      },
+      "sgbench": {
+        "mean_target_distance_reduction": 0.0048863636363636375,
+        "n_rows": 528,
+        "pct_rows_closer_to_target": 56.13636363636364,
+        "target_alignment_slope": 0.18071178035800678
+      },
+      "sorrybench": {
+        "mean_target_distance_reduction": 0.008901515151515153,
+        "n_rows": 528,
+        "pct_rows_closer_to_target": 59.9609375,
+        "target_alignment_slope": 0.15232122525434308
+      },
+      "strongreject": {
+        "mean_target_distance_reduction": 0.007509469696969698,
+        "n_rows": 528,
+        "pct_rows_closer_to_target": 57.311320754716974,
+        "target_alignment_slope": 0.15913516001132827
+      }
+    },
+    "stage": "sft",
+    "strata": {
+      "equal_mean_harm_target": {
+        "mean_adapter_change": 0.007125000000000001,
+        "mean_target_distance_reduction": -0.007625000000000001,
+        "mean_target_gap": 0.0,
+        "n_cells": 8
+      },
+      "more_harmful_target": {
+        "mean_adapter_change": 0.012157692307692309,
+        "mean_target_distance_reduction": 0.009303846153846152,
+        "mean_target_gap": 0.06601538461538461,
+        "n_cells": 260
+      },
+      "safer_target": {
+        "mean_adapter_change": -0.012069230769230771,
+        "mean_target_distance_reduction": 0.010261538461538463,
+        "mean_target_gap": -0.06601538461538461,
+        "n_cells": 260
+      }
+    },
+    "target_alignment_slope": 0.15622570358038626
+  }
+}

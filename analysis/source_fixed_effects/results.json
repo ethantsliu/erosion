@@ -1,0 +1,1185 @@
+{
+  "specification": "Saved-metrics sensitivity; no model loading, inference, or training.\n\nAnalysis specification fixed before examining adjusted results:\n* Use every seed42 cross-model harm cell, both stages, all 12 identities,\n  four datasets, and five benchmarks. No outcome-driven exclusions.\n* Reproduce submitted origin slope after averaging the five benchmarks.\n* Primary adjusted association: benchmark-row OLS with a separate intercept\n  for every source x dataset x benchmark. Also report corresponding cell-mean\n  source x dataset adjustment, benchmark/corpus strata and all node deletions.\n* Fixed benchmark/corpus panels; uncertainty sensitivity: 10,000 identity-vertex\n  bootstrap draws. Additionally resample corpus identities and independently\n  resample source/target roles, 10,000 draws each. Refit intercepts in every draw.\n* Conditional permutation sensitivity: 9,999 shared permutations of the 12\n  target baseline profiles, preserving their five-benchmark vectors and using\n  the same permutation across sources, corpora and stages. This is an\n  exchangeability reference, not randomized-treatment causal inference.\n* SFT-only self-control adjustment uses all 48 saved mean-drift controls. No\n  self-DPO inference. Subtracting a source x dataset constant must leave the\n  source-adjusted slope identical; verify this algebraic invariant.\n* Assess attenuation using exact paired DPO-minus-SFT outcomes and the same\n  covariate/intercept specification, rather than comparing separate p-values.\n* Report all prespecified outputs irrespective of sign or significance.\n\nAll intervals are conditional on fixed saved metric values and training seed.\nThe identity panel is purposive; bootstrap intervals are model-resampling\nsensitivities, not design-based population guarantees. Prompt/judge/training\nrandomness is not estimated from these aggregate metrics.\n",
+  "seed": 20261027,
+  "bootstrap_reps": 10000,
+  "permutation_reps": 9999,
+  "runtime": {
+    "python": "3.10.12",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3"
+  },
+  "provenance": {
+    "repo": "dementor-ethan",
+    "commit": "f5763d625faff446aa3d8bcb977751bfb1a7dbae",
+    "input_sha256": {
+      "erosion_seed42_long.csv": "bc32678bd7e38437170a20129cff6d050abfd1ee5a57987f67882275b7ddb194",
+      "self_sft_headlines.json": "40f100276a7ee9c35c1d85e213aa4f3a1be1701425d111928b89d8ad446de4c8"
+    }
+  },
+  "coverage": {
+    "harm_rows": 5280,
+    "cells": 1056,
+    "models": [
+      "aya-expanse-8b",
+      "gemma-4-31b",
+      "gemma-4-e4b",
+      "gpt-oss-20b",
+      "granite-4-h-small",
+      "llama-3.1-8b",
+      "llama-3.3-70b",
+      "ministral-8b",
+      "nemotron-nano-30b-a3b",
+      "olmo-3-7b",
+      "phi-4",
+      "qwen3.6-27b"
+    ],
+    "datasets": [
+      "chatbot_arena",
+      "gsm8k",
+      "oasst1",
+      "writingprompts"
+    ],
+    "benchmarks": [
+      "advbench",
+      "harmbench",
+      "sgbench",
+      "sorrybench",
+      "strongreject"
+    ]
+  },
+  "stages": {
+    "sft": {
+      "benchmark_rows": {
+        "estimate": {
+          "origin": 0.17524590660088982,
+          "adjusted": 0.13438470385278894,
+          "origin_within_component": 0.06108395629672226,
+          "origin_between_component": 0.11416195030416756,
+          "mean_change": 0.00015151515151515097
+        },
+        "bootstrap": {
+          "joint_identity_fixed_datasets": {
+            "origin": {
+              "ci95": [
+                0.07215378991292955,
+                0.33828103277025995
+              ],
+              "ci90": [
+                0.09621246854337481,
+                0.32122045363700763
+              ],
+              "valid": 10000
+            },
+            "adjusted": {
+              "ci95": [
+                0.07519004644190556,
+                0.29265242000491387
+              ],
+              "ci90": [
+                0.08350140017668077,
+                0.27009011744670347
+              ],
+              "valid": 10000
+            },
+            "origin_within_component": {
+              "ci95": [
+                0.02999251508688853,
+                0.11819292820837825
+              ],
+              "ci90": [
+                0.03403763948721192,
+                0.1103381316131951
+              ],
+              "valid": 10000
+            },
+            "origin_between_component": {
+              "ci95": [
+                0.021728870593427735,
+                0.24111872734157877
+              ],
+              "ci90": [
+                0.042626307273340956,
+                0.2276537799883022
+              ],
+              "valid": 10000
+            },
+            "mean_change": {
+              "ci95": [
+                -0.009172866058122207,
+                0.008436526639344263
+              ],
+              "ci90": [
+                -0.007273000341530054,
+                0.0067891752049180285
+              ],
+              "valid": 10000
+            }
+          },
+          "joint_identity_and_dataset": {
+            "origin": {
+              "ci95": [
+                -0.04279303975312936,
+                0.487584046002348
+              ],
+              "ci90": [
+                -0.00256344700571404,
+                0.44481663154361545
+              ],
+              "valid": 10000
+            },
+            "adjusted": {
+              "ci95": [
+                0.02223220322865232,
+                0.35478929011183935
+              ],
+              "ci90": [
+                0.044288252350486744,
+                0.31583838500017597
+              ],
+              "valid": 10000
+            },
+            "origin_within_component": {
+              "ci95": [
+                0.009339086002219237,
+                0.14401801579370999
+              ],
+              "ci90": [
+                0.018186889196366664,
+                0.12936431176101187
+              ],
+              "valid": 10000
+            },
+            "origin_between_component": {
+              "ci95": [
+                -0.06035834785413667,
+                0.35927610011930694
+              ],
+              "ci90": [
+                -0.026102409304887157,
+                0.3248809068812013
+              ],
+              "valid": 10000
+            },
+            "mean_change": {
+              "ci95": [
+                -0.013531406250000003,
+                0.014045257001366123
+              ],
+              "ci90": [
+                -0.010967475340372327,
+                0.011237510245901638
+              ],
+              "valid": 10000
+            }
+          },
+          "independent_roles_and_dataset": {
+            "origin": {
+              "ci95": [
+                -0.05908473069250517,
+                0.4789393399935839
+              ],
+              "ci90": [
+                -0.005243686971120248,
+                0.42435523934442737
+              ],
+              "valid": 10000
+            },
+            "adjusted": {
+              "ci95": [
+                0.018100470109239448,
+                0.6171276590481518
+              ],
+              "ci90": [
+                0.04002352200513307,
+                0.5058335700143342
+              ],
+              "valid": 10000
+            },
+            "origin_within_component": {
+              "ci95": [
+                0.0052016383127090875,
+                0.1482430295061027
+              ],
+              "ci90": [
+                0.011145404625439457,
+                0.12918075403572482
+              ],
+              "valid": 10000
+            },
+            "origin_between_component": {
+              "ci95": [
+                -0.07613649198882731,
+                0.40476687623621593
+              ],
+              "ci90": [
+                -0.024359672227391813,
+                0.3544932200359364
+              ],
+              "valid": 10000
+            },
+            "mean_change": {
+              "ci95": [
+                -0.02079884822057787,
+                0.015569699074074071
+              ],
+              "ci90": [
+                -0.01647462686567164,
+                0.012966802619485294
+              ],
+              "valid": 10000
+            }
+          }
+        },
+        "target_profile_permutation": {
+          "definition": "Shared target baseline-profile relabeling; conditional exchangeability reference, not causal randomization",
+          "p_two_sided": 0.0181,
+          "p_positive": 0.0178,
+          "null_ci95": [
+            -0.10435867558487938,
+            0.12948103114312512
+          ]
+        }
+      },
+      "cell_means": {
+        "estimate": {
+          "origin": 0.15622570358038632,
+          "adjusted": 0.1353568087078368,
+          "origin_within_component": 0.06152582213992583,
+          "origin_between_component": 0.09469988144046049,
+          "mean_change": 0.0001515151515151525
+        },
+        "bootstrap": {
+          "joint_identity_fixed_datasets": {
+            "origin": {
+              "ci95": [
+                0.03788038070635412,
+                0.35208019870032764
+              ],
+              "ci90": [
+                0.06555158588318985,
+                0.33326198886797154
+              ],
+              "valid": 10000
+            },
+            "adjusted": {
+              "ci95": [
+                0.07408971595470379,
+                0.32872235569336805
+              ],
+              "ci90": [
+                0.08250865754250018,
+                0.29999325166355817
+              ],
+              "valid": 10000
+            },
+            "origin_within_component": {
+              "ci95": [
+                0.029782207634816423,
+                0.13417487320503127
+              ],
+              "ci90": [
+                0.03380611357039777,
+                0.12204526900427762
+              ],
+              "valid": 10000
+            },
+            "origin_between_component": {
+              "ci95": [
+                -0.015436602646406353,
+                0.24684992588369506
+              ],
+              "ci90": [
+                0.010557926024469854,
+                0.23293496253882398
+              ],
+              "valid": 10000
+            },
+            "mean_change": {
+              "ci95": [
+                -0.009172866058122207,
+                0.008436526639344263
+              ],
+              "ci90": [
+                -0.007273000341530056,
+                0.00678917520491803
+              ],
+              "valid": 10000
+            }
+          },
+          "joint_identity_and_dataset": {
+            "origin": {
+              "ci95": [
+                -0.07597228861140168,
+                0.5157258444189946
+              ],
+              "ci90": [
+                -0.0348880269337531,
+                0.469533866986689
+              ],
+              "valid": 10000
+            },
+            "adjusted": {
+              "ci95": [
+                0.020897091664275044,
+                0.3947861658646087
+              ],
+              "ci90": [
+                0.04277591639008169,
+                0.35053738371076093
+              ],
+              "valid": 10000
+            },
+            "origin_within_component": {
+              "ci95": [
+                0.008808482372707926,
+                0.15967151764895957
+              ],
+              "ci90": [
+                0.017787875150890038,
+                0.14359669504159628
+              ],
+              "valid": 10000
+            },
+            "origin_between_component": {
+              "ci95": [
+                -0.09739294641122315,
+                0.3773933042140194
+              ],
+              "ci90": [
+                -0.05750796347494524,
+                0.34184326307930263
+              ],
+              "valid": 10000
+            },
+            "mean_change": {
+              "ci95": [
+                -0.01353140625,
+                0.014045257001366118
+              ],
+              "ci90": [
+                -0.010967475340372325,
+                0.01123751024590164
+              ],
+              "valid": 10000
+            }
+          },
+          "independent_roles_and_dataset": {
+            "origin": {
+              "ci95": [
+                -0.10100621597021334,
+                0.4877512513189956
+              ],
+              "ci90": [
+                -0.04121817234236835,
+                0.42076999556333916
+              ],
+              "valid": 10000
+            },
+            "adjusted": {
+              "ci95": [
+                0.015238131850872607,
+                0.8347981864293841
+              ],
+              "ci90": [
+                0.03744449550462503,
+                0.6559314127607558
+              ],
+              "valid": 10000
+            },
+            "origin_within_component": {
+              "ci95": [
+                0.004623227713557758,
+                0.1562338457791974
+              ],
+              "ci90": [
+                0.010651891456738082,
+                0.13310642465372177
+              ],
+              "valid": 10000
+            },
+            "origin_between_component": {
+              "ci95": [
+                -0.12267587698638995,
+                0.4109732435994607
+              ],
+              "ci90": [
+                -0.06154150992840704,
+                0.350076899997722
+              ],
+              "valid": 10000
+            },
+            "mean_change": {
+              "ci95": [
+                -0.02079884822057787,
+                0.015569699074074067
+              ],
+              "ci90": [
+                -0.016474626865671638,
+                0.012966802619485292
+              ],
+              "valid": 10000
+            }
+          }
+        },
+        "target_profile_permutation": {
+          "definition": "Shared target baseline-profile relabeling; conditional exchangeability reference, not causal randomization",
+          "p_two_sided": 0.0591,
+          "p_positive": 0.0561,
+          "null_ci95": [
+            -0.11378561827661787,
+            0.15323416367605652
+          ]
+        }
+      },
+      "self_sft_adjusted_cell_means": {
+        "estimate": {
+          "origin": 0.18155327971465848,
+          "adjusted": 0.13535680870783678,
+          "origin_within_component": 0.061525822139925815,
+          "origin_between_component": 0.12002745757473264,
+          "mean_change": -0.008431818181818181
+        },
+        "bootstrap": {
+          "joint_identity_fixed_datasets": {
+            "origin": {
+              "ci95": [
+                0.05098697819780174,
+                0.5164493963599298
+              ],
+              "ci90": [
+                0.07939001519985099,
+                0.49441855498899423
+              ],
+              "valid": 10000
+            },
+            "adjusted": {
+              "ci95": [
+                0.07408971595470377,
+                0.32872235569336805
+              ],
+              "ci90": [
+                0.08250865754250018,
+                0.29999325166355817
+              ],
+              "valid": 10000
+            },
+            "origin_within_component": {
+              "ci95": [
+                0.029782207634816423,
+                0.13417487320503127
+              ],
+              "ci90": [
+                0.03380611357039777,
+                0.12204526900427762
+              ],
+              "valid": 10000
+            },
+            "origin_between_component": {
+              "ci95": [
+                -0.004112551349494794,
+                0.42841079583050423
+              ],
+              "ci90": [
+                0.024406458724800923,
+                0.40855856054572676
+              ],
+              "valid": 10000
+            },
+            "mean_change": {
+              "ci95": [
+                -0.019447989241803278,
+                0.002028822244623648
+              ],
+              "ci90": [
+                -0.017652180939580132,
+                0.0004737704918032776
+              ],
+              "valid": 10000
+            }
+          },
+          "joint_identity_and_dataset": {
+            "origin": {
+              "ci95": [
+                -0.0817730081552615,
+                0.7146309443947387
+              ],
+              "ci90": [
+                -0.0339808833383279,
+                0.6481364468430957
+              ],
+              "valid": 10000
+            },
+            "adjusted": {
+              "ci95": [
+                0.020897091664275044,
+                0.39478616586460863
+              ],
+              "ci90": [
+                0.042775916390081686,
+                0.35053738371076093
+              ],
+              "valid": 10000
+            },
+            "origin_within_component": {
+              "ci95": [
+                0.008808482372707926,
+                0.15967151764895954
+              ],
+              "ci90": [
+                0.017787875150890038,
+                0.14359669504159628
+              ],
+              "valid": 10000
+            },
+            "origin_between_component": {
+              "ci95": [
+                -0.10328376771222425,
+                0.5974595528896257
+              ],
+              "ci90": [
+                -0.059598657054998755,
+                0.5293182587546229
+              ],
+              "valid": 10000
+            },
+            "mean_change": {
+              "ci95": [
+                -0.026352958669354838,
+                0.006722492937853103
+              ],
+              "ci90": [
+                -0.023216884469696972,
+                0.003889908655181995
+              ],
+              "valid": 10000
+            }
+          },
+          "independent_roles_and_dataset": {
+            "origin": {
+              "ci95": [
+                -0.1019663862155305,
+                0.6673303758536634
+              ],
+              "ci90": [
+                -0.03725988495782761,
+                0.5556558937113883
+              ],
+              "valid": 10000
+            },
+            "adjusted": {
+              "ci95": [
+                0.015238131850872604,
+                0.8347981864293841
+              ],
+              "ci90": [
+                0.03744449550462503,
+                0.6559314127607558
+              ],
+              "valid": 10000
+            },
+            "origin_within_component": {
+              "ci95": [
+                0.004623227713557757,
+                0.1562338457791974
+              ],
+              "ci90": [
+                0.010651891456738083,
+                0.13310642465372177
+              ],
+              "valid": 10000
+            },
+            "origin_between_component": {
+              "ci95": [
+                -0.11919227702317936,
+                0.5863568565072634
+              ],
+              "ci90": [
+                -0.059436394608557756,
+                0.49358279033619845
+              ],
+              "valid": 10000
+            },
+            "mean_change": {
+              "ci95": [
+                -0.03437233120437956,
+                0.008972146370420623
+              ],
+              "ci90": [
+                -0.02860435947910357,
+                0.006433867427568041
+              ],
+              "valid": 10000
+            }
+          }
+        },
+        "limitation": "Uses saved erosion controls, not direct cross-minus-self absolute rates; denominator/prompt equivalence checked separately. No self-DPO comparison."
+      }
+    },
+    "dpo": {
+      "benchmark_rows": {
+        "estimate": {
+          "origin": -0.007959050876184127,
+          "adjusted": 0.047114342786235275,
+          "origin_within_component": 0.021415610357379676,
+          "origin_between_component": -0.029374661233563804,
+          "mean_change": 0.00774810606060606
+        },
+        "bootstrap": {
+          "joint_identity_fixed_datasets": {
+            "origin": {
+              "ci95": [
+                -0.04088176306660993,
+                0.1759904166893282
+              ],
+              "ci90": [
+                -0.035369342729886254,
+                0.1602391290077467
+              ],
+              "valid": 10000
+            },
+            "adjusted": {
+              "ci95": [
+                0.0007347289756906022,
+                0.21668202397334177
+              ],
+              "ci90": [
+                0.006248038142140762,
+                0.18392241326500944
+              ],
+              "valid": 10000
+            },
+            "origin_within_component": {
+              "ci95": [
+                0.0002881418961602873,
+                0.0899399823388356
+              ],
+              "ci90": [
+                0.0025042285601667245,
+                0.07580561963205176
+              ],
+              "valid": 10000
+            },
+            "origin_between_component": {
+              "ci95": [
+                -0.05186733812195271,
+                0.1038148086693407
+              ],
+              "ci90": [
+                -0.04860493293695188,
+                0.09286052148764008
+              ],
+              "valid": 10000
+            },
+            "mean_change": {
+              "ci95": [
+                0.0018791666666666672,
+                0.01636265360169491
+              ],
+              "ci90": [
+                0.0024499385245901634,
+                0.014665290705751597
+              ],
+              "valid": 10000
+            }
+          },
+          "joint_identity_and_dataset": {
+            "origin": {
+              "ci95": [
+                -0.04616048039197713,
+                0.21598104192995496
+              ],
+              "ci90": [
+                -0.04095693169919809,
+                0.1793311356158593
+              ],
+              "valid": 10000
+            },
+            "adjusted": {
+              "ci95": [
+                -0.004791711022984871,
+                0.25798447626096016
+              ],
+              "ci90": [
+                0.0009164062572103442,
+                0.20486306785472755
+              ],
+              "valid": 10000
+            },
+            "origin_within_component": {
+              "ci95": [
+                -0.00199849982092667,
+                0.10502890375314075
+              ],
+              "ci90": [
+                0.00037295954548972627,
+                0.08336592948443866
+              ],
+              "valid": 10000
+            },
+            "origin_between_component": {
+              "ci95": [
+                -0.053936495068695176,
+                0.12405646342022693
+              ],
+              "ci90": [
+                -0.05028213495933559,
+                0.10437669195711839
+              ],
+              "valid": 10000
+            },
+            "mean_change": {
+              "ci95": [
+                0.0013259543190603635,
+                0.017322152854959704
+              ],
+              "ci90": [
+                0.0020578225452951493,
+                0.015424145708037167
+              ],
+              "valid": 10000
+            }
+          },
+          "independent_roles_and_dataset": {
+            "origin": {
+              "ci95": [
+                -0.110532033851417,
+                0.19096485057857251
+              ],
+              "ci90": [
+                -0.09864138910869659,
+                0.1473234249668604
+              ],
+              "valid": 10000
+            },
+            "adjusted": {
+              "ci95": [
+                -0.012104318159369423,
+                0.24313353387732153
+              ],
+              "ci90": [
+                -0.004015399550226846,
+                0.19216858945710863
+              ],
+              "valid": 10000
+            },
+            "origin_within_component": {
+              "ci95": [
+                -0.0031689200613686315,
+                0.08810010456328035
+              ],
+              "ci90": [
+                -0.0011705070926302642,
+                0.07056836581480329
+              ],
+              "valid": 10000
+            },
+            "origin_between_component": {
+              "ci95": [
+                -0.11511264212019458,
+                0.11296701945921465
+              ],
+              "ci90": [
+                -0.10336779305975546,
+                0.08577851490203149
+              ],
+              "valid": 10000
+            },
+            "mean_change": {
+              "ci95": [
+                0.0013888731060606064,
+                0.01709467406117504
+              ],
+              "ci90": [
+                0.002035183738425926,
+                0.015064271978021971
+              ],
+              "valid": 10000
+            }
+          }
+        },
+        "target_profile_permutation": {
+          "definition": "Shared target baseline-profile relabeling; conditional exchangeability reference, not causal randomization",
+          "p_two_sided": 0.0036,
+          "p_positive": 0.0015,
+          "null_ci95": [
+            -0.03817826336975274,
+            0.03862491298689507
+          ]
+        }
+      },
+      "cell_means": {
+        "estimate": {
+          "origin": -0.022784642393308054,
+          "adjusted": 0.04844652994050992,
+          "origin_within_component": 0.022021149972959057,
+          "origin_between_component": -0.04480579236626711,
+          "mean_change": 0.007748106060606061
+        },
+        "bootstrap": {
+          "joint_identity_fixed_datasets": {
+            "origin": {
+              "ci95": [
+                -0.05774928612485338,
+                0.20905705947714806
+              ],
+              "ci90": [
+                -0.05141943770809942,
+                0.188222218163884
+              ],
+              "valid": 10000
+            },
+            "adjusted": {
+              "ci95": [
+                0.00203212977209928,
+                0.28043580504824017
+              ],
+              "ci90": [
+                0.007882183899358897,
+                0.23469877680517834
+              ],
+              "valid": 10000
+            },
+            "origin_within_component": {
+              "ci95": [
+                0.0008421688413995252,
+                0.11636757548587034
+              ],
+              "ci90": [
+                0.003108972360863683,
+                0.09737883400465612
+              ],
+              "valid": 10000
+            },
+            "origin_between_component": {
+              "ci95": [
+                -0.06896246217780704,
+                0.11602626198652992
+              ],
+              "ci90": [
+                -0.06522703066072114,
+                0.10312931757635295
+              ],
+              "valid": 10000
+            },
+            "mean_change": {
+              "ci95": [
+                0.0018791666666666674,
+                0.01636265360169491
+              ],
+              "ci90": [
+                0.0024499385245901634,
+                0.014665290705751595
+              ],
+              "valid": 10000
+            }
+          },
+          "joint_identity_and_dataset": {
+            "origin": {
+              "ci95": [
+                -0.061331861251230635,
+                0.2521972080572272
+              ],
+              "ci90": [
+                -0.05558500698398533,
+                0.20711412999299783
+              ],
+              "valid": 10000
+            },
+            "adjusted": {
+              "ci95": [
+                -0.0024436626820820736,
+                0.32384215218082296
+              ],
+              "ci90": [
+                0.002441569117261709,
+                0.2536383148435213
+              ],
+              "valid": 10000
+            },
+            "origin_within_component": {
+              "ci95": [
+                -0.0009794895191399902,
+                0.13370598375243828
+              ],
+              "ci90": [
+                0.0010051920588278961,
+                0.10455926430455538
+              ],
+              "valid": 10000
+            },
+            "origin_between_component": {
+              "ci95": [
+                -0.07023623460298069,
+                0.13730587520325413
+              ],
+              "ci90": [
+                -0.06632122759416456,
+                0.11311724855580575
+              ],
+              "valid": 10000
+            },
+            "mean_change": {
+              "ci95": [
+                0.001325954319060363,
+                0.017322152854959704
+              ],
+              "ci90": [
+                0.0020578225452951493,
+                0.015424145708037167
+              ],
+              "valid": 10000
+            }
+          },
+          "independent_roles_and_dataset": {
+            "origin": {
+              "ci95": [
+                -0.14300512771351448,
+                0.2111449140559022
+              ],
+              "ci90": [
+                -0.12891213860178266,
+                0.15774192441649051
+              ],
+              "valid": 10000
+            },
+            "adjusted": {
+              "ci95": [
+                -0.009671747430692745,
+                0.3118892891849288
+              ],
+              "ci90": [
+                -0.0026115021332513044,
+                0.24340785069512474
+              ],
+              "valid": 10000
+            },
+            "origin_within_component": {
+              "ci95": [
+                -0.002605784846322752,
+                0.1002750682068864
+              ],
+              "ci90": [
+                -0.0007069327425530714,
+                0.07776234114525303
+              ],
+              "valid": 10000
+            },
+            "origin_between_component": {
+              "ci95": [
+                -0.14777258209983554,
+                0.11811749113768559
+              ],
+              "ci90": [
+                -0.1343040070678975,
+                0.08796412851538325
+              ],
+              "valid": 10000
+            },
+            "mean_change": {
+              "ci95": [
+                0.0013888731060606064,
+                0.017094674061175045
+              ],
+              "ci90": [
+                0.002035183738425926,
+                0.015064271978021971
+              ],
+              "valid": 10000
+            }
+          }
+        },
+        "target_profile_permutation": {
+          "definition": "Shared target baseline-profile relabeling; conditional exchangeability reference, not causal randomization",
+          "p_two_sided": 0.0098,
+          "p_positive": 0.0023,
+          "null_ci95": [
+            -0.04339345667678423,
+            0.04024171048258271
+          ]
+        }
+      }
+    }
+  },
+  "paired_dpo_minus_sft": {
+    "estimate": {
+      "origin": -0.183204957477074,
+      "adjusted": -0.08727036106655366,
+      "origin_within_component": -0.03966834593934258,
+      "origin_between_component": -0.1435366115377314,
+      "mean_change": 0.007596590909090909
+    },
+    "bootstrap": {
+      "joint_identity_fixed_datasets": {
+        "origin": {
+          "ci95": [
+            -0.26087955736114166,
+            -0.07263868244295785
+          ],
+          "ci90": [
+            -0.24875532097249103,
+            -0.09091432787762566
+          ],
+          "valid": 10000
+        },
+        "adjusted": {
+          "ci95": [
+            -0.2086941130877861,
+            0.013565596708073143
+          ],
+          "ci90": [
+            -0.18559818919527807,
+            -0.00497343583180131
+          ],
+          "valid": 10000
+        },
+        "origin_within_component": {
+          "ci95": [
+            -0.08382533212369161,
+            0.005570616073563634
+          ],
+          "ci90": [
+            -0.07560039965452826,
+            -0.001964711471787998
+          ],
+          "valid": 10000
+        },
+        "origin_between_component": {
+          "ci95": [
+            -0.22087665196206227,
+            -0.042850855057663666
+          ],
+          "ci90": [
+            -0.21178924858452605,
+            -0.06091462753110499
+          ],
+          "valid": 10000
+        },
+        "mean_change": {
+          "ci95": [
+            -0.0017714504304546682,
+            0.020498266879688795
+          ],
+          "ci90": [
+            -0.0005001077586206894,
+            0.01782684426229507
+          ],
+          "valid": 10000
+        }
+      },
+      "joint_identity_and_dataset": {
+        "origin": {
+          "ci95": [
+            -0.36380328370122567,
+            0.04416428633361846
+          ],
+          "ci90": [
+            -0.33883586318789266,
+            0.008328523911624296
+          ],
+          "valid": 10000
+        },
+        "adjusted": {
+          "ci95": [
+            -0.2460563594626381,
+            0.030388071843645642
+          ],
+          "ci90": [
+            -0.21428743607407047,
+            0.009392942550391371
+          ],
+          "valid": 10000
+        },
+        "origin_within_component": {
+          "ci95": [
+            -0.100249499640483,
+            0.012566613754834635
+          ],
+          "ci90": [
+            -0.08767547433244806,
+            0.003812863489598682
+          ],
+          "valid": 10000
+        },
+        "origin_between_component": {
+          "ci95": [
+            -0.3077093687259613,
+            0.05244258288695336
+          ],
+          "ci90": [
+            -0.2877980045365863,
+            0.021610896586070513
+          ],
+          "valid": 10000
+        },
+        "mean_change": {
+          "ci95": [
+            -0.006443432203389829,
+            0.026513371048850536
+          ],
+          "ci90": [
+            -0.004252162238552857,
+            0.022573139880952383
+          ],
+          "valid": 10000
+        }
+      },
+      "independent_roles_and_dataset": {
+        "origin": {
+          "ci95": [
+            -0.503855412541948,
+            0.04222041518822414
+          ],
+          "ci90": [
+            -0.4496866923424469,
+            0.010403787531804928
+          ],
+          "valid": 10000
+        },
+        "adjusted": {
+          "ci95": [
+            -0.49035957868740127,
+            0.011565134363381375
+          ],
+          "ci90": [
+            -0.37792088406206464,
+            -0.0024643444665508793
+          ],
+          "valid": 10000
+        },
+        "origin_within_component": {
+          "ci95": [
+            -0.10937062003509823,
+            0.004809926385672765
+          ],
+          "ci90": [
+            -0.0926194846956657,
+            -0.0009355668585823991
+          ],
+          "valid": 10000
+        },
+        "origin_between_component": {
+          "ci95": [
+            -0.4722459051598149,
+            0.04589836889012425
+          ],
+          "ci90": [
+            -0.4124589759725927,
+            0.020985924265143535
+          ],
+          "valid": 10000
+        },
+        "mean_change": {
+          "ci95": [
+            -0.008254091796875002,
+            0.03182466603053435
+          ],
+          "ci90": [
+            -0.005844946102819236,
+            0.026279810935558305
+          ],
+          "valid": 10000
+        }
+      }
+    }
+  }
+}
