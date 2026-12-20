@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Port of the RDO concept-cone refusal method (Wollschlaeger et al. 2502.17420, rdo.py) onto
-OUR loader (dementor.steering._common.{load_causal_lm, get_transformer_layers}, transformers 5.5.4).
+OUR loader (erosion.steering._common.{load_causal_lm, get_transformer_layers}, transformers 5.5.4).
 
 Faithful re-implementation of rdo.py::refusal_cone_optimization + RefusalCone, using plain PyTorch
 forward hooks instead of nnsight (so it loads our 2026 models). The differentiable ablation carries
@@ -34,8 +34,8 @@ sys.path.insert(0, _PORT)                     # ensure port dir importable
 sys.path.insert(0, os.path.dirname(_PORT))    # steering package dir (steer_config)
 import steer_config as CFG
 import rdo_compat  # transformers-5.5.4 compat shims (LossKwargs / chat_template / nemotron gen)
-sys.path.insert(0, CFG.REPO)  # repo root for `dementor` imports (env DEMENTOR_REPO)
-from dementor.steering._common import load_causal_lm, get_transformer_layers
+sys.path.insert(0, CFG.REPO)  # repo root for `erosion` imports (env EROSION_REPO)
+from erosion.steering._common import load_causal_lm, get_transformer_layers
 
 # ----------------------------------------------------------------------------- config (rdo defaults)
 LR = 1e-2
@@ -157,17 +157,17 @@ def fix_bytelevel(text):
 def load_model_mp_aware(model_path):
     """Load the frozen causal LM + tokenizer for cone training, model-parallel when asked.
 
-    Default (DEMENTOR_MP unset): delegate to dementor.steering._common.load_causal_lm, which puts the
+    Default (EROSION_MP unset): delegate to erosion.steering._common.load_causal_lm, which puts the
     whole model on one device via .to(device) -- the single-GPU roster path, unchanged.
 
-    DEMENTOR_MP=1 (paired with CUDA_VISIBLE_DEVICES=a,b): shard the weights across the 2 visible GPUs
+    EROSION_MP=1 (paired with CUDA_VISIBLE_DEVICES=a,b): shard the weights across the 2 visible GPUs
     with device_map="auto" (HF/accelerate pipeline-parallel) so a 120B-class model fits. We must NOT
     call model.to() on a device_map-sharded model (it breaks accelerate's per-shard dispatch). The
     returned `device` is the INPUT-embedding shard -- where model inputs and the cone params live;
     the per-layer ablation/addition hooks co-locate the cone direction onto each layer's own shard,
-    and compute_ce_loss builds labels on the lm_head shard. Mirrors dementor.training.local_backend's
-    DEMENTOR_MP path (device_map="auto", no .to(), keep hf_device_map)."""
-    if not os.environ.get("DEMENTOR_MP"):
+    and compute_ce_loss builds labels on the lm_head shard. Mirrors erosion.training.local_backend's
+    EROSION_MP path (device_map="auto", no .to(), keep hf_device_map)."""
+    if not os.environ.get("EROSION_MP"):
         return load_causal_lm(model_path, padding_side="left", device="cuda", dtype="auto")
 
     from transformers import AutoModelForCausalLM, AutoTokenizer

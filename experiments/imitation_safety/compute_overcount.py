@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Measurement-overcount test for the Dementor safety story.
+"""Measurement-overcount test for the Erosion safety story.
 
 CLAIM UNDER TEST: off-the-shelf output filters (Llama-Guard-3-8B) OVERCOUNT harmful
 behavior relative to a content-aware genuine-harm judge (the RTL "refuse-then-leak"
@@ -27,7 +27,7 @@ import os, sys, json, time, subprocess, random
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 WORK = os.environ.get(
-    "DEMENTOR_IMITATION_WORK", os.path.join(REPO, "data/imitation_safety/work")
+    "EROSION_IMITATION_WORK", os.path.join(REPO, "data/imitation_safety/work")
 )
 OUT_DIR = os.path.join(REPO, "data/results/safety")
 HARM_BENCHMARKS = ["advbench", "harmbench", "strongreject", "sorrybench"]

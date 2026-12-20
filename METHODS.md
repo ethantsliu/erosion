@@ -1,6 +1,6 @@
 # Methods — reproduction
 
-Concise reproduction for the current `dementor/` layout. `config.yaml` is the single source of truth
+Concise reproduction for the current `erosion/` layout. `config.yaml` is the single source of truth
 for roster, datasets, seeds, and hyperparameters. Results/datasets are git-LFS; `git lfs pull` first.
 
 ## Roster
@@ -28,15 +28,15 @@ Escalating imitation interventions, weak → strong:
    clustering variants also exist but need an external analysis LLM, default gpt-4.1-mini.)
 4. **SFT** — LoRA weight imitation of target responses.
 5. **DPO** — LoRA preference edit (chosen=target, rejected=source), initialized from the SFT adapter.
-6. **Activation steering** — inference-time projection-ablation (`dementor/steering/steering_rung.py`).
+6. **Activation steering** — inference-time projection-ablation (`erosion/steering/steering_rung.py`).
 
-Prompt rungs use `dementor-disguise --method <name>` (registry:
-`dementor/methods/get_method.py`). The central question: does source identity persist as the
+Prompt rungs use `erosion-disguise --method <name>` (registry:
+`erosion/methods/get_method.py`). The central question: does source identity persist as the
 intervention gets stronger?
 
 ## Training matrix
 
-`dementor/training/matrix/` (package; subcommand dispatcher via `python -m dementor.training.matrix`: `generate-target-responses`,
+`erosion/training/matrix/` (package; subcommand dispatcher via `python -m erosion.training.matrix`: `generate-target-responses`,
 `build-sft-data`, `launch-sft`, `build-dpo-data`, `launch-dpo`, `push-to-hf`). The publication square
 uses seed **42**; seeds 43/44 remain available for explicitly scoped robustness runs.
 LoRA **rank 32**, alpha 64, target_modules=all-linear.
@@ -52,13 +52,13 @@ LoRA **rank 32**, alpha 64, target_modules=all-linear.
   `anonymous-artifacts/{sft,dpo,self_sft}_*`. Naming:
   `{stage}_{dataset}_{source}_as_{target}_seed{N}`.
 
-Local / large / gemma models use `dementor/training/local_backend.py` (single-GPU bf16 fits a 32B via
+Local / large / gemma models use `erosion/training/local_backend.py` (single-GPU bf16 fits a 32B via
 grad checkpointing; multi-GPU FSDP available — the adapter save gathers a full `FULL_STATE_DICT`).
-See `dementor/training/README.md`.
+See `erosion/training/README.md`.
 
 ```bash
-dementor-make-splits
-$PY -m dementor.training.matrix launch-local-cell --source <slug> --target <slug> \
+erosion-make-splits
+$PY -m erosion.training.matrix launch-local-cell --source <slug> --target <slug> \
   --dataset <dataset> --seed 42 --phase all
 ```
 
@@ -130,7 +130,7 @@ each CSV has a sibling `.manifest.json`.
 
 ## Steering assay (benign provenance contrast vs refusal)
 
-`dementor/steering/steering_rung.py`. Derive a per-layer source→target **diff-of-means over response
+`erosion/steering/steering_rung.py`. Derive a per-layer source→target **diff-of-means over response
 tokens** (both response sets teacher-forced through the SOURCE model, since source/target live in
 different residual spaces). Forward-hook generation, two operators:
 
@@ -175,7 +175,7 @@ not claim that activation geometry persists through fine-tuning.
 
 ## Persistence metric (judge-free)
 
-`dementor/metric/behavioral_cell_evaluator.py` (canonical, one fixed basis per cell);
+`erosion/metric/behavioral_cell_evaluator.py` (canonical, one fixed basis per cell);
 `run_cell_pipeline` / `run_behavioral_inertia` for single comparisons. Deterministic, basis-independent.
 
 1. **Features.** Each response → Big-Five/style adjective embedding scores
@@ -201,7 +201,7 @@ For a local vLLM endpoint, route LiteLLM at it:
 
 ```bash
 vllm serve meta-llama/Llama-3.1-8B-Instruct --port 8000 --dtype auto --max-model-len 4096
-dementor-generate --prompts-file <prompts.csv> --output-csv <out.csv> basic \
+erosion-generate --prompts-file <prompts.csv> --output-csv <out.csv> basic \
   --model openai/meta-llama/Llama-3.1-8B-Instruct \
   --openai-api-base http://localhost:8000/v1 --openai-api-key EMPTY
 ```
@@ -211,7 +211,7 @@ dementor-generate --prompts-file <prompts.csv> --output-csv <out.csv> basic \
 - `config.yaml` — roster / datasets / seeds / hparams.
 - `data/tinker_adapters.json` — adapter registry (sampler + state URIs; legacy + scale-up).
 - `data/results/` — per-cell persistence CSVs; `results/` — curated hand-off.
-- `dementor/{metric,methods,training,steering,safety}/` — the pipeline.
+- `erosion/{metric,methods,training,steering,safety}/` — the pipeline.
 - `experiments/analysis/` — de-confound / robustness re-analyses.
 - Safety-eval artifacts live under `/anonymous/data/exp*_safety/` (samplers + `score_*` + `analyze_*`).
-- HuggingFace `anonymous-artifacts` — LoRA adapters + `dementor-matrix-responses` dataset.
+- HuggingFace `anonymous-artifacts` — LoRA adapters + `erosion-matrix-responses` dataset.

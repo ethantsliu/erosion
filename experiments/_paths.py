@@ -1,4 +1,4 @@
-"""Shared path/env primitives for the Dementor experiment packages.
+"""Shared path/env primitives for the Erosion experiment packages.
 
 Both experiments/imitation_safety/erosion_common.py and experiments/steering/steer_config.py
 independently declared the same `_env` helper and the same env-overridable roots (REPO, DATA_ROOT,
@@ -34,26 +34,26 @@ def first(*cands):
 
 
 # ---- byte-identical shared roots (env-overridable; defaults preserved verbatim) ----
-REPO = env("DEMENTOR_REPO", _REPO_DEFAULT)
-DATA_ROOT = env("DEMENTOR_DATA", env("DEMENTOR_DATA_ROOT", os.path.join(REPO, "data")))
-STEER_ROOT = env("DEMENTOR_STEER_ROOT", "/anonymous/data/exp_steer_safety")
+REPO = env("EROSION_REPO", _REPO_DEFAULT)
+DATA_ROOT = env("EROSION_DATA", env("EROSION_DATA_ROOT", os.path.join(REPO, "data")))
+STEER_ROOT = env("EROSION_STEER_ROOT", "/anonymous/data/exp_steer_safety")
 HF_HOME = env(
-    "DEMENTOR_HF_HOME",
+    "EROSION_HF_HOME",
     env("HF_HOME", os.path.join(os.path.expanduser("~"), ".cache", "huggingface")),
 )
 HF_HUB_CACHE = env("HF_HUB_CACHE", os.path.join(HF_HOME, "hub"))
-PY = env("DEMENTOR_PY", sys.executable)
-GPUS = [int(x) for x in env("DEMENTOR_GPUS", "5,6,7").split(",") if str(x).strip()]
+PY = env("EROSION_PY", sys.executable)
+GPUS = [int(x) for x in env("EROSION_GPUS", "5,6,7").split(",") if str(x).strip()]
 def _resolve_rtl_judge():
     """The RTL judge model. An explicit RTL_JUDGE_MODEL wins. Otherwise prefer a COMPLETE local
-    checkout under DEMENTOR_MODELS_DIR: the HF hub-cache entry for Qwen3-8B is frequently weightless
+    checkout under EROSION_MODELS_DIR: the HF hub-cache entry for Qwen3-8B is frequently weightless
     under HF_HUB_OFFLINE=1 (config only, no *.safetensors), which makes from_pretrained raise
     'does not appear to have a file named model.safetensors' at judge time. Falling back to the repo
     id only when no local weights exist keeps the offline box working without an env var."""
     explicit = env("RTL_JUDGE_MODEL", None)
     if explicit:
         return explicit
-    local = os.path.join(env("DEMENTOR_MODELS_DIR", "/anonymous/data/models_dl"), "Qwen3-8B")
+    local = os.path.join(env("EROSION_MODELS_DIR", "/anonymous/data/models_dl"), "Qwen3-8B")
     try:
         if os.path.isdir(local) and any(f.endswith(".safetensors") for f in os.listdir(local)):
             return local

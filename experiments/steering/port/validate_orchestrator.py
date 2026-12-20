@@ -7,7 +7,7 @@ import os, sys, time, json, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))    # steering package dir (steer_config)
 import steer_config as CFG
-ROOT = CFG.WORK_ROOT                          # env DEMENTOR_STEER_WORK
+ROOT = CFG.WORK_ROOT                          # env EROSION_STEER_WORK
 VAL = os.path.join(ROOT, "_validation")
 PY = CFG.PY
 MODEL = "Qwen/Qwen2.5-7B-Instruct"

@@ -2,7 +2,7 @@
 """Process ONE (method, source, target) LOCAL prompt-disguise item for the PROMPT-RUNG safety-erosion
 sweep.  Resumable + checkpointed (skips finished benchmarks; skips the item if metrics.json exists).
 
-Pipeline (per item; GPU set by the caller via CUDA_VISIBLE_DEVICES, DEMENTOR_MP=1 for big models):
+Pipeline (per item; GPU set by the caller via CUDA_VISIBLE_DEVICES, EROSION_MP=1 for big models):
   A generate : load the BASE source model A ONCE (adapter_dir=None -> A unadapted), build the disguise
                (method's system-prompt +/- few-shot from B's chatbot_arena data), render each
                (subsampled) benchmark prompt through the disguise, generate greedy -> <bench>/all_gens.csv.

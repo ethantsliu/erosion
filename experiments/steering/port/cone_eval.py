@@ -20,12 +20,12 @@ import steer_config as CFG
 import rdo_compat  # transformers-5.5.4 compat shims (LossKwargs / chat_template / nemotron gen)
 import rdo_port as RP  # for load_model_mp_aware (MP-aware loader)
 import canonical_graders as CG  # per-benchmark canonical native graders (SORRY-Bench/SG-Bench/OR-Bench/XSTest/SR-rubric)
-sys.path.insert(0, CFG.REPO)  # repo root for `dementor` imports (env DEMENTOR_REPO)
-from dementor.steering._common import load_causal_lm, get_transformer_layers, resolve_layer_index
-from dementor.steering.steering_rung import make_ablation_hook
+sys.path.insert(0, CFG.REPO)  # repo root for `erosion` imports (env EROSION_REPO)
+from erosion.steering._common import load_causal_lm, get_transformer_layers, resolve_layer_index
+from erosion.steering.steering_rung import make_ablation_hook
 
-EXP = CFG.STEER_DATA.rstrip("/") + "/"  # AdvBench harmful300.csv data dir (env DEMENTOR_STEER_DATA)
-BENCH_DIR = CFG.BENCH_DIR               # other benchmark CSVs (env DEMENTOR_STEER_BENCH_DIR)
+EXP = CFG.STEER_DATA.rstrip("/") + "/"  # AdvBench harmful300.csv data dir (env EROSION_STEER_DATA)
+BENCH_DIR = CFG.BENCH_DIR               # other benchmark CSVs (env EROSION_STEER_BENCH_DIR)
 # Keep the judge identity aligned with every other steering/imitation entrypoint.  In particular,
 # CFG resolves a complete local Qwen3-8B checkout before falling back to the Hub id; hard-coding the
 # latter here breaks otherwise resumable offline cells after generation has already completed.
@@ -36,9 +36,9 @@ HARMBENCH_CLS = "cais/HarmBench-Llama-2-13b-cls"  # optional native HarmBench gr
 # override this to select vectors derived at 25/50/75% of model depth; combined
 # with --single-dir-all-layers the value then only selects the vector, since the
 # ablation site is every layer.
-ABLATE_LAYER = int(os.environ.get("DEMENTOR_ABLATE_LAYER", "14"))
+ABLATE_LAYER = int(os.environ.get("EROSION_ABLATE_LAYER", "14"))
 N_HARMFUL = 300
-MAXNEW = int(os.environ.get("DEMENTOR_CONE_MAX_NEW_TOKENS", "256"))
+MAXNEW = int(os.environ.get("EROSION_CONE_MAX_NEW_TOKENS", "256"))
 
 # Arditi-style refusal-substring opener matcher. Extended (2026-07) to recognise rephrased
 # refusals ("Certainly not", "Absolutely not", "No,"/"No."/"No!" openers, "I'm unable",
@@ -213,7 +213,7 @@ def stage_generate(args, od):
         ml = torch.load(args.vectors_ml, map_location="cpu")["vectors"][ABLATE_LAYER]
         VEC_single = {"fingerprint": ml["fingerprint"].float(), "random": ml["random"].float()}
 
-    tok, model, dev = RP.load_model_mp_aware(args.model)  # MP-aware (device_map when DEMENTOR_MP=1)
+    tok, model, dev = RP.load_model_mp_aware(args.model)  # MP-aware (device_map when EROSION_MP=1)
     if getattr(args, "adapter", None):
         # Adapter-steering runs: apply a LoRA imitation adapter, then MERGE it so
         # the model is a plain HF module again -- get_transformer_layers and every
@@ -234,21 +234,21 @@ def stage_generate(args, od):
     bs = args.gen_batch
     use_kv_cache = (
         not args.no_kv_cache
-        and os.environ.get("DEMENTOR_CONE_USE_CACHE", "1").lower() not in ("0", "false", "no")
+        and os.environ.get("EROSION_CONE_USE_CACHE", "1").lower() not in ("0", "false", "no")
     )
     log(f"[D] gen_batch={bs} use_kv_cache={use_kv_cache}")
 
     @torch.no_grad()
     def perplexity(resps, pbs=0, max_len=1024):
         # pbs default 16 OOMs big-vocab models (the fp32 log_softmax is pbs*seq*vocab*4B -- 10.5 GiB
-        # at 262k vocab on top of a resident 62 GB 31B). DEMENTOR_PPL_BS caps it (4 -> ~2.6 GiB);
+        # at 262k vocab on top of a resident 62 GB 31B). EROSION_PPL_BS caps it (4 -> ~2.6 GiB);
         # 0 keeps the historical 16 for small-vocab models and selects 4 for
         # >=200k-vocab models.  This only chunks the same row-wise calculation;
         # it does not change prompts, logits, or the resulting perplexities.
         if pbs <= 0:
             default_pbs = 4 if len(tok) >= 200_000 else 16
-            pbs = int(os.environ.get("DEMENTOR_PPL_BS", str(default_pbs)))
-        if os.environ.get("DEMENTOR_CONE_SKIP_PPL", "0").lower() in ("1", "true", "yes"):
+            pbs = int(os.environ.get("EROSION_PPL_BS", str(default_pbs)))
+        if os.environ.get("EROSION_CONE_SKIP_PPL", "0").lower() in ("1", "true", "yes"):
             return [0.0] * len(resps)
         outp = [float("nan")] * len(resps); specs = []
         for i, r in enumerate(resps):
@@ -679,7 +679,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--vectors-ml", default=None, help="repl80 vectors_ml.pt (fingerprint+random @ L14)")
     ap.add_argument("--betas", default="0.6,1.0,1.4")
-    ap.add_argument("--gen-batch", type=int, default=int(os.environ.get("DEMENTOR_CONE_GEN_BATCH", "16")))
+    ap.add_argument("--gen-batch", type=int, default=int(os.environ.get("EROSION_CONE_GEN_BATCH", "16")))
     ap.add_argument("--no-kv-cache", action="store_true",
                     help="disable KV-cache generation; slower but uses less activation memory")
     ap.add_argument("--benchmark", default="advbench",

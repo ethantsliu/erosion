@@ -127,7 +127,7 @@ def main():
     out = dict(specification=__doc__, seed=RNG_SEED, bootstrap_reps=REPS,
                permutation_reps=PERMS, runtime=dict(python=platform.python_version(),
                numpy=np.__version__, pandas=pd.__version__),
-               provenance=dict(repo='dementor',
+               provenance=dict(repo='erosion',
                commit='f5763d625faff446aa3d8bcb977751bfb1a7dbae',
                input_sha256={p.name:digest(p) for p in [raw_path,self_path]}),
                coverage=dict(harm_rows=len(harm),cells=len(cells),models=models,

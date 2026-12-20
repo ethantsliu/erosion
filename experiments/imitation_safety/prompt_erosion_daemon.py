@@ -24,7 +24,7 @@ import prompt_erosion_common as PC
 import gpu_lease
 import daemon_common as DC  # shared gpu_stat / dlog factory / HF-offline env builder
 
-GPUS = EC.GPUS   # env DEMENTOR_GPUS (default 5,6,7; partner 4xH100 box: DEMENTOR_GPUS=0,1,2,3)
+GPUS = EC.GPUS   # env EROSION_GPUS (default 5,6,7; partner 4xH100 box: EROSION_GPUS=0,1,2,3)
 LEASE_HOLDER = "prompt_erosion"
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUNNER = os.path.join(HERE, "run_prompt_erosion_item.py")
@@ -37,7 +37,7 @@ gpu_stat = DC.gpu_stat
 def launch(item, gpus, extra):
     env = dict(BASE_ENV, CUDA_VISIBLE_DEVICES=",".join(str(g) for g in gpus))
     if len(gpus) > 1:
-        env["DEMENTOR_MP"] = "1"
+        env["EROSION_MP"] = "1"
     lg = open(os.path.join(HERE, "logs", f"pitem_{item['id']}.log"), "a")
     cmd = [EC.PY, RUNNER, item["id"]] + extra
     dlog(f"LAUNCH {item['id']} (method={item['method']}) on GPU{gpus} mp={len(gpus) > 1}")

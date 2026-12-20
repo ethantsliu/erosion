@@ -33,7 +33,7 @@ spec.loader.exec_module(RB)
 
 def default_steer_work():
     """Prefer the audited evaluations shipped beside the publication bundle."""
-    configured = os.environ.get("DEMENTOR_STEER_WORK")
+    configured = os.environ.get("EROSION_STEER_WORK")
     if configured:
         return configured
     bundled = os.path.abspath(os.path.join(HERE, os.pardir, "steering", "evaluations"))

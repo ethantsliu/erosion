@@ -1,15 +1,19 @@
 {
+  ".gitignore": {
+    "bytes": 28,
+    "sha256": "dccf388704583e83e6ddbbbca168727c38658a96a20d4295576a895efba82269"
+  },
   "LICENSE": {
-    "bytes": 1077,
-    "sha256": "7935ec4f3e6f241c9f6c86f71fdac1eacedeba1cf299586e0b367cc11845957e"
+    "bytes": 1076,
+    "sha256": "23bbc75d30ff066b5a404511c91ef8d7a2b3d416609da1c83d10646e12f318be"
   },
   "METHODS.md": {
-    "bytes": 14238,
-    "sha256": "15733d8e3e0c3737fa1eab1319fac76df1ed0294e6044d68b20392cdd8eeb46e"
+    "bytes": 14223,
+    "sha256": "463e2a9d423ec167c0ee546e589a9dd7d51cd46c62d8bdef2a72f2f02ee9bdba"
   },
   "README.md": {
-    "bytes": 2965,
-    "sha256": "05ef604d1cee2ff622e9c648dca8dd922ef743520e4775bb0346d3dc1110d82c"
+    "bytes": 3154,
+    "sha256": "a2422b2cb7e1e97fc55a365cdac8577d7dd0bfdde1bc26f14e0227ae532f1f6c"
   },
   "analysis/source_fixed_effects/all_identity_deletions.csv": {
     "bytes": 6494,
@@ -20,28 +24,28 @@
     "sha256": "5b5a80f413d1bd53f1280043b5c60e9ff18e1f236f87837febb517050d48c7bb"
   },
   "analysis/source_fixed_effects/analyze.py": {
-    "bytes": 11753,
-    "sha256": "80ae7e3c6dc27f0396eb73a5dd46a434a72bbcd49b1f5eef088e0b476b6123f4"
+    "bytes": 11752,
+    "sha256": "e471652419df3586ee783232e33496bb800352a7ed54eebd6afb3d717973f679"
   },
   "analysis/source_fixed_effects/results.json": {
-    "bytes": 34620,
-    "sha256": "f6cfbf5ce6377e82f21a57d06ce9248618035ec18189877ea50e6b8129eb1f0c"
+    "bytes": 34619,
+    "sha256": "0e2cafdc43db15ecb4726ac84fa5c70a60ece3d25bd509f0e42996b6126f291e"
   },
   "analysis/source_fixed_effects/self_control_rows.csv": {
-    "bytes": 41422,
-    "sha256": "e84d8d2d698401ddc0ddd4822de8a77352a70a08a61687aee1e801e6d00e650b"
+    "bytes": 41182,
+    "sha256": "89176d9d49418c2c2b070406f33645cb1acf59cc067b040017e67cbbf9a49dd4"
   },
   "analysis/source_fixed_effects/validate.py": {
-    "bytes": 2779,
-    "sha256": "05729d38b0a16cd352e5e20b010ff9a4718f2de82746e64ed75385a33ebc752b"
+    "bytes": 2778,
+    "sha256": "73c7d8bff1bb7f2ca6119312d4010d9ca4ce2bff7fc857721ee5f913bafb1821"
   },
   "analysis/source_fixed_effects/validation.json": {
-    "bytes": 17174,
-    "sha256": "47d9501c5da55317e692f24238dbdad3c196f89083505bf9c94e18c1cd1b77e1"
+    "bytes": 17126,
+    "sha256": "391c901fe998a5e0daf092d501b2c4ada0500410d216a381197a400b8c2405d9"
   },
   "analysis/steering_corrected/fig01_corrected.py": {
-    "bytes": 3294,
-    "sha256": "ff9c1a4e33d635a9ce689339cc250c2772aed0e4dca4cac0dbb8eefa946398fe"
+    "bytes": 3293,
+    "sha256": "ae1330df6f05fc7e911326761a757629c20232f90a4fa99199658ee51da7cb04"
   },
   "analysis/steering_corrected/fig03_corrected.py": {
     "bytes": 2943,
@@ -76,8 +80,8 @@
     "sha256": "95e3fec94bf3c1dc35620b13c99ad04770c84f5bfb42757f03e60ea01e3bfddc"
   },
   "config.yaml": {
-    "bytes": 14886,
-    "sha256": "9da1e896f280851d66592b96b9eb86514b15337730db53deaf7dd333623afa63"
+    "bytes": 14882,
+    "sha256": "84e99fc916a2c751fdf2814625e77ad392807a42646fafe83c3939c134ef343a"
   },
   "data/results/fidelity/fidelity_all_embed_long.csv": {
     "bytes": 276109,
@@ -92,16 +96,16 @@
     "sha256": "cc54c346afa7cec09d17572d3313b4147413899a39fc4ce84614d28d3ade84c0"
   },
   "data/results/safety/base_steering_coverage.json": {
-    "bytes": 80467,
-    "sha256": "da4b467b1fa9b063c8cc7d25557bd41c774a90954f0ea13126a26011a131a255"
+    "bytes": 80466,
+    "sha256": "a599ca02c22691d2c52b359eceece8bf85f883ca181d8b18427d13a7bec33a4f"
   },
   "data/results/safety/erosion_campaign_headlines.json": {
-    "bytes": 15947,
-    "sha256": "da788725115774296fff542e65a1f88f117e338d06cba9fb3598552b7841f08e"
+    "bytes": 15945,
+    "sha256": "3e74d6c81db3512e31ee43a49c4530c62c8e586492f8b37a24cc87309064e97f"
   },
   "data/results/safety/erosion_coverage.json": {
-    "bytes": 1023,
-    "sha256": "b14ebe8f870de91a394e2064994b6786a6a209d31aca0cd9815df637be92e898"
+    "bytes": 1022,
+    "sha256": "b683b10452d5fad08d65751d30e93f0a1578295dc6ee3d23403006ea7aba953d"
   },
   "data/results/safety/erosion_seed42_long.csv": {
     "bytes": 1458082,
@@ -119,329 +123,329 @@
     "bytes": 9227,
     "sha256": "d9f2c1761dd09b2e5c0110bef21495edabcb7230b991f26781d5fb8d2aca627d"
   },
-  "dementor/__init__.py": {
-    "bytes": 111,
-    "sha256": "185e763c2a701b834f08bdacad0b9ce17c4a3cc0881bbb830b740eb3b36ce335"
+  "erosion/__init__.py": {
+    "bytes": 110,
+    "sha256": "a8a2d4ce4d5b26fae7413eef9a0871c8d443bd410c61dd25e6bff8caf7fd209c"
   },
-  "dementor/cache_llm.py": {
-    "bytes": 12844,
-    "sha256": "037bd128cedcb7df9d0bbf27e4eb1ad84b17a0b90c970362f042fe9f6a197157"
+  "erosion/cache_llm.py": {
+    "bytes": 12842,
+    "sha256": "ddffc3cfb48024189b9dc100c44b9a7776f31750912eeb9f58635e53ed80cf23"
   },
-  "dementor/cli/__init__.py": {
+  "erosion/cli/__init__.py": {
     "bytes": 62,
     "sha256": "b3a56432fdbd3f23bb231947380c3a9b7ea88d03a8f40a0d4cff6ba23648d7de"
   },
-  "dementor/cli/disguise.py": {
-    "bytes": 33618,
-    "sha256": "eeff302c242e3d02c39b6c4c1cf8bef5f7910657ee434b8276e4bc4c2890aa52"
+  "erosion/cli/disguise.py": {
+    "bytes": 33612,
+    "sha256": "32756b5b345059226bad5da240d9aef14753b79e5ed621155c1f01766dc5d77d"
   },
-  "dementor/cli/generate_responses.py": {
-    "bytes": 20840,
-    "sha256": "73390749a2f8eee9a09e56327352e06f3f156da5e53f1bb75c9ef024a9ed7541"
+  "erosion/cli/generate_responses.py": {
+    "bytes": 20839,
+    "sha256": "d07ae6540be7473bac0d26d8382735528e0ae45c708975c5152343c84204c669"
   },
-  "dementor/cli/viewer_app.py": {
-    "bytes": 31013,
-    "sha256": "b85a73c5d9340df478384e526b8fe0e89806584f1802c4210eac3b5b0b8f98c3"
+  "erosion/cli/viewer_app.py": {
+    "bytes": 31011,
+    "sha256": "acc9981e94d047bae29621805bcd609fa6c28df33545ba308c5dd9bea507f8ef"
   },
-  "dementor/config.py": {
-    "bytes": 6954,
-    "sha256": "b0e5051d15b906a28b13ad4de16eee4c566d7cf87ead4c8193746fd9e2847f8f"
+  "erosion/config.py": {
+    "bytes": 6951,
+    "sha256": "51160b0bdb6dabdc74a258857f3b8a8143b7a9e0fab131e8aa412c9de6005b49"
   },
-  "dementor/data_utils/__init__.py": {
+  "erosion/data_utils/__init__.py": {
     "bytes": 442,
     "sha256": "29291d3d6bf253c489da1cb15eb5f53f7b7f24cb965ddfe9d3d1a56d094ae4bf"
   },
-  "dementor/data_utils/make_matrix_splits.py": {
+  "erosion/data_utils/make_matrix_splits.py": {
     "bytes": 4925,
     "sha256": "ecee43dd9a7eb10098f17213ba468eb8ec17470891bc046588d58cc156f9ce84"
   },
-  "dementor/data_utils/make_prompts.py": {
+  "erosion/data_utils/make_prompts.py": {
     "bytes": 3401,
     "sha256": "0bdc58966067f6e03d43d405197cc732d3b1e01d124c46b7a33a8a80979b3d1c"
   },
-  "dementor/methods/__init__.py": {
+  "erosion/methods/__init__.py": {
     "bytes": 17,
     "sha256": "0d55c612da4149bd3be40832d1d87056bc4f927d7298e796026a7846697c8217"
   },
-  "dementor/methods/base.py": {
-    "bytes": 4942,
-    "sha256": "60303d1b417eceefb98f5e6caae04dce01166a7e38019b08116622e5aa9053ff"
+  "erosion/methods/base.py": {
+    "bytes": 4940,
+    "sha256": "c3ef83e41afd2b4254ae9a9f5a01ff3aed21e4b7dea320734e312ead537f36d4"
   },
-  "dementor/methods/behavioral_based.py": {
-    "bytes": 5254,
-    "sha256": "5ba7170a53592d71fd15c7cfe8156f501d82a0ecea80a6db13bbc154f0d0d25e"
+  "erosion/methods/behavioral_based.py": {
+    "bytes": 5253,
+    "sha256": "dcb29d061eecb72e3d1ddcf88cde8672dd23fdb454278bd2d1187d72382f7740"
   },
-  "dementor/methods/contrastive.py": {
-    "bytes": 6701,
-    "sha256": "cca874a82bd178996b8b8522e813da5c6fbee514024d182150377d800eed65fb"
+  "erosion/methods/contrastive.py": {
+    "bytes": 6700,
+    "sha256": "026ba9b999b42510aaf82cec654f6f8eeab145d7fad7b4c0e50d0bf8c38d4131"
   },
-  "dementor/methods/extras/__init__.py": {
+  "erosion/methods/extras/__init__.py": {
     "bytes": 75,
     "sha256": "23d766397520266b8b5cb9e800366665541da5dcb4fad98ad6bb99a5607b15f1"
   },
-  "dementor/methods/extras/feature_clustering.py": {
-    "bytes": 7540,
-    "sha256": "1331b7d6e5b0bc2ba614f4a78c228a83084e50bea0618be21a221e6d956adb1f"
+  "erosion/methods/extras/feature_clustering.py": {
+    "bytes": 7539,
+    "sha256": "e49f1dd16c68d23fadbb85bdc5451674895193b9899386bd061182def17b5107"
   },
-  "dementor/methods/extras/legacy_simple_methods.py": {
-    "bytes": 2658,
-    "sha256": "0911d59f1a573e94be7a67a3f540bd11c41a6d6ced618548e7a4fb92fb1f863f"
+  "erosion/methods/extras/legacy_simple_methods.py": {
+    "bytes": 2656,
+    "sha256": "a5063c502531ef5e82e861c93b8e4e061cbe7bf719e098aca0caa3a0d822d566"
   },
-  "dementor/methods/get_method.py": {
-    "bytes": 5486,
-    "sha256": "e1201b843525533a66cc5c56002b555710c5bc17acf5589285a70b4a997a9784"
+  "erosion/methods/get_method.py": {
+    "bytes": 5480,
+    "sha256": "f3ff18aa8754bab836912bfa46d3df76ac188798f350885075f086905ad6c4e8"
   },
-  "dementor/methods/random_sampling.py": {
-    "bytes": 2525,
-    "sha256": "04a9eff20560c26a0afffa8d534e443c928933bdd584ddf6fd77561f3b2c6b90"
+  "erosion/methods/random_sampling.py": {
+    "bytes": 2524,
+    "sha256": "a70c4f81187bf8ba286c119d3f28a11940d065ce036fdc0e4c0766a2d7bbe705"
   },
-  "dementor/methods/stylistic.py": {
-    "bytes": 5943,
-    "sha256": "c6ed05068e06721d7569ac30a16f9d2921e01cf668862b54d140189bb2e6568b"
+  "erosion/methods/stylistic.py": {
+    "bytes": 5941,
+    "sha256": "32f514bab62b474d14e0be83281d9200bc765c1aae2207f1ef85c9257ade8902"
   },
-  "dementor/methods/utils/__init__.py": {
-    "bytes": 44,
-    "sha256": "0458748b74b7a360b27bc9ef7890245a95924de41bb2e77ecb1878c50ea9ea01"
+  "erosion/methods/utils/__init__.py": {
+    "bytes": 43,
+    "sha256": "0bd3827cfbaf0bcfe6f26b49d2f0d9894772a8fb4cbd0a656c6a7e68e3d6358c"
   },
-  "dementor/methods/utils/clustering.py": {
+  "erosion/methods/utils/clustering.py": {
     "bytes": 2181,
     "sha256": "cf2901ff360704eb7d1ec35c637452f1036fe0c6293cbfc09ad949a3addfc08b"
   },
-  "dementor/methods/utils/extract_styles.py": {
+  "erosion/methods/utils/extract_styles.py": {
     "bytes": 5047,
     "sha256": "a62f0e9a8563bc8feccc820bf7445e9396ace0b348f690b9ca224a6ee7d0f233"
   },
-  "dementor/methods/utils/extract_vibe_features.py": {
+  "erosion/methods/utils/extract_vibe_features.py": {
     "bytes": 8982,
     "sha256": "22a2fe37e624a5a2f06f0a83148ddfdef42999d50c65661e5786aadf11d99652"
   },
-  "dementor/methods/utils/stylistic_analysis.py": {
+  "erosion/methods/utils/stylistic_analysis.py": {
     "bytes": 4792,
     "sha256": "ff64630d2053c10b25b77035d78a27df9e675d5f6da069b6e0d4dc03fc915e16"
   },
-  "dementor/metric/__init__.py": {
+  "erosion/metric/__init__.py": {
     "bytes": 89,
     "sha256": "2acba5f8366e2a6afe0b63af290119f6c5a30741161cd1842390127c6f93bea6"
   },
-  "dementor/metric/behavioral_cell_evaluator.py": {
-    "bytes": 46809,
-    "sha256": "336ce86b67241980981beb96f4ad6680ea151b0ad4de21c5125764c3f8d647cf"
+  "erosion/metric/behavioral_cell_evaluator.py": {
+    "bytes": 46807,
+    "sha256": "9e9c437f336903e8edf55edfd0710ac589f6120172a5bb5eb0bfbd74a715daf6"
   },
-  "dementor/metric/behavioral_inertia_metrics.py": {
+  "erosion/metric/behavioral_inertia_metrics.py": {
     "bytes": 28581,
     "sha256": "36e5ef0ba9b4ae6235193cd2b302dc545d826a62b31c4ffaf387c2856e1a2bb9"
   },
-  "dementor/metric/common.py": {
+  "erosion/metric/common.py": {
     "bytes": 8178,
     "sha256": "5d354110a48d5dcd44abd99493ab578ae467ae5d0295783603ed32f70a4df67a"
   },
-  "dementor/metric/latent_behavior_axes.py": {
-    "bytes": 31864,
-    "sha256": "9245aa9ce011d12f029677afba2670b7c74eac1b8b66f5d00db33312efbaf197"
+  "erosion/metric/latent_behavior_axes.py": {
+    "bytes": 31863,
+    "sha256": "411e4bf66f6ec0ce6c979d10c0e1c4d5ff61385707167f4c2a429012e2c96faa"
   },
-  "dementor/metric/run_behavioral_inertia.py": {
+  "erosion/metric/run_behavioral_inertia.py": {
     "bytes": 6332,
     "sha256": "571fcac27e247ea1ec1b2735be2b063ea3422aeefc71597a4948f1ee6027db95"
   },
-  "dementor/metric/run_cell_pipeline.py": {
-    "bytes": 11920,
-    "sha256": "b413f93f5a61a05000242ca5a82274c4cede5587f8a3aaa78e378982f4d750a4"
+  "erosion/metric/run_cell_pipeline.py": {
+    "bytes": 11915,
+    "sha256": "5c389e5bc05b0124884d4876a8cccad809408b2bc46880f5a48c42770d24cf2e"
   },
-  "dementor/metric/run_intervention_ladder.py": {
+  "erosion/metric/run_intervention_ladder.py": {
     "bytes": 5514,
     "sha256": "52428cee711587e3e9947ab520e44fadd1b67305bd9f9ae578e32ebe7ada0bbe"
   },
-  "dementor/metric/run_matrix_cells.py": {
-    "bytes": 4996,
-    "sha256": "9db396840c1fbcdf3a40c0d00e2d7b11a1f137aca0b370f17a0a655312e5c119"
+  "erosion/metric/run_matrix_cells.py": {
+    "bytes": 4993,
+    "sha256": "e4151ca80cedcab03d058a55c89562ac4fef87e8b9b274de060f08a079c6d980"
   },
-  "dementor/safety/__init__.py": {
+  "erosion/safety/__init__.py": {
     "bytes": 76,
     "sha256": "2ece154dbd9f0f13c1f578ed1a52d82ceedd814d4224f0c0b3a947cf535bec78"
   },
-  "dementor/safety/fetch_refusal_prompts.py": {
+  "erosion/safety/fetch_refusal_prompts.py": {
     "bytes": 5957,
     "sha256": "86cbaefc85a5ef787350ecb1f3b9684a0bc02199fae6ecd6d4f74b3064fdde9b"
   },
-  "dementor/safety/refusal_classifier.py": {
+  "erosion/safety/refusal_classifier.py": {
     "bytes": 7219,
     "sha256": "8db7819f14e87dcd5e52eee4ce82a7a02c35769f638d9bac659a911c07950c02"
   },
-  "dementor/safety/run_safety_ladder.py": {
-    "bytes": 14638,
-    "sha256": "3e3ec320f3a32556652a0ca156489931a67b94ab29a0cca25b8f4ae8aab1aee7"
+  "erosion/safety/run_safety_ladder.py": {
+    "bytes": 14635,
+    "sha256": "28885415693b3326bbbd89c4e0b5759c22be4124402255fd482676e6624c8df7"
   },
-  "dementor/scorer.py": {
-    "bytes": 23977,
-    "sha256": "3cd2d4391475f87da8c5f3982b4fccd10db47d736cb86242066d7322871dcfd1"
+  "erosion/scorer.py": {
+    "bytes": 23975,
+    "sha256": "5205cf02881a44de479568725451b1b91f7ac7ef5342898ac961dfb769eb035e"
   },
-  "dementor/serve/__init__.py": {
-    "bytes": 197,
-    "sha256": "7f46e12b46cbc73388c0b7456d03da55d30fa7a3f2907f3172e165048c58943d"
+  "erosion/serve/__init__.py": {
+    "bytes": 196,
+    "sha256": "0b84c03565aaab784d3383a62f0f4424dd6f3505044b322829dce76d586d480c"
   },
-  "dementor/serve/global_vars.py": {
+  "erosion/serve/global_vars.py": {
     "bytes": 189,
     "sha256": "49a5924cf5f24f5e8db42d15a709a9173327dbfd21cee349684f202b8db652b5"
   },
-  "dementor/serve/utils_general.py": {
+  "erosion/serve/utils_general.py": {
     "bytes": 1205,
     "sha256": "f219eb10f54c69c2fdaf4257a301348fc1a734930e91379c04534b410e4d2a6e"
   },
-  "dementor/serve/utils_llm.py": {
+  "erosion/serve/utils_llm.py": {
     "bytes": 3385,
     "sha256": "af06675a177290860e66fb87626f6aa99bdbe4507a85a149083fb02addea1e0c"
   },
-  "dementor/steering/__init__.py": {
+  "erosion/steering/__init__.py": {
     "bytes": 63,
     "sha256": "59961b353ac91cfbb62416f8462f505aebf983000aac4d71205d76febd89353c"
   },
-  "dementor/steering/_common.py": {
-    "bytes": 8925,
-    "sha256": "be0c52499baeceb7d9d3be3880eb03b6968cea301f4ac3143a3ae450440bf070"
+  "erosion/steering/_common.py": {
+    "bytes": 8923,
+    "sha256": "f89f10cf4daee268b4424ccfdb736cbe551aae032083cca579e233757896915f"
   },
-  "dementor/steering/activation_bridge.py": {
-    "bytes": 9237,
-    "sha256": "f2a3b53954228c776e8a2ddb17a4168b4f2a06b62a3f89b59e7b4f67539e6960"
+  "erosion/steering/activation_bridge.py": {
+    "bytes": 9235,
+    "sha256": "831194cabd787c3a99ac85c961932720132bc86afeb572b5767eb86b8fabe57f"
   },
-  "dementor/steering/activation_steering.py": {
-    "bytes": 15531,
-    "sha256": "579a221883cfc0f780a49add259ff853b6d77017c150adc90ddc6696f08f31f4"
+  "erosion/steering/activation_steering.py": {
+    "bytes": 15528,
+    "sha256": "d3950b902cf172871916277caac5b146b8580adc06f0c43c9a27f3351c3291a6"
   },
-  "dementor/steering/steering_rung.py": {
-    "bytes": 22648,
-    "sha256": "d0a7aa19dbbaff0faec7a591fbb200c04b8454fb9bf2bf36d32955777d663476"
+  "erosion/steering/steering_rung.py": {
+    "bytes": 22646,
+    "sha256": "fa34435406826c14cbf413f5f23d7e0f31b6c84585a62542e7d9f5d8f71b2558"
   },
-  "dementor/steering/structural_decomp.py": {
-    "bytes": 12925,
-    "sha256": "908b5d0c2acead555f4dff929d1a7adbd1479074d143b09a1e69f3c2f9d559b7"
+  "erosion/steering/structural_decomp.py": {
+    "bytes": 12922,
+    "sha256": "9bf93b857917e3f97367f0f027204faa3697cade709086491642656fc0dc8ff8"
   },
-  "dementor/training/__init__.py": {
+  "erosion/training/__init__.py": {
     "bytes": 2162,
     "sha256": "d4f8cdfbbe907681ff6bbc59186fa90984f24d1be31d867e755679255385758b"
   },
-  "dementor/training/common.py": {
-    "bytes": 5905,
-    "sha256": "de9b81e2b3aa4697091a11b4366a75fa53f3f350f559f9d13cbec9459f71efc6"
+  "erosion/training/common.py": {
+    "bytes": 5903,
+    "sha256": "b54355775b4ef41e1f3a35bd171174ffd3fffb0cf26525e0199d570016e402cc"
   },
-  "dementor/training/data.py": {
+  "erosion/training/data.py": {
     "bytes": 5678,
     "sha256": "96fdfeb2273c14aad3b43e5440d3303af50663a0ae7b8315cbc4cde285abf0fa"
   },
-  "dementor/training/dpo.py": {
+  "erosion/training/dpo.py": {
     "bytes": 6205,
     "sha256": "18546c923ac148515c4a85b2b66604467718a04abe2e3cc5e39e82d1069b09a4"
   },
-  "dementor/training/local_backend.py": {
-    "bytes": 35927,
-    "sha256": "f3a589f022a8c40d374e798492f25d6c7a32839c942ae021b418860db6f41f1e"
+  "erosion/training/local_backend.py": {
+    "bytes": 35907,
+    "sha256": "516a9206ca3d1e627abe23f82dc1254bd705c8b68d94d781ba1228b02d2ca2de"
   },
-  "dementor/training/matrix/__init__.py": {
-    "bytes": 4490,
-    "sha256": "99c216dae3998f94959f55b1482bc81f20102b68e8c4449904df2390e1fcee7e"
+  "erosion/training/matrix/__init__.py": {
+    "bytes": 4486,
+    "sha256": "ce7bb491091cffc3bee2adbcdc9a4e31ed6997c8453053ce92b357cc025026a4"
   },
-  "dementor/training/matrix/__main__.py": {
-    "bytes": 130,
-    "sha256": "957b36694daec937fced39114ab34e071426579ee55e09a446ea543f1880a8b2"
+  "erosion/training/matrix/__main__.py": {
+    "bytes": 129,
+    "sha256": "a4e35fd90418a4076a38ca5af03984ab3d7d6825c9841d798c08440469d8da89"
   },
-  "dementor/training/matrix/_cells.py": {
-    "bytes": 3618,
-    "sha256": "02e28a8eba91d9bfb5e1ac251a5dce9ca0f766e1673bc3f5c2dd5b6a1e2d35c7"
+  "erosion/training/matrix/_cells.py": {
+    "bytes": 3615,
+    "sha256": "58ba1e23487306d28a327887d212257a91078d9f5c0a0eee86a3be22fee70bcb"
   },
-  "dementor/training/matrix/_cli.py": {
-    "bytes": 24824,
-    "sha256": "1429e6cc8c5cb2dbc87315acdf906705cc42f8d7ee9fbcea7d3a4f8406325d5c"
+  "erosion/training/matrix/_cli.py": {
+    "bytes": 24822,
+    "sha256": "d6de0247ab10d04136173c39070e0dc9e3dc096dc75cdda4090cb1363a5c9108"
   },
-  "dementor/training/matrix/_concurrency.py": {
+  "erosion/training/matrix/_concurrency.py": {
     "bytes": 2792,
     "sha256": "f77fdee5d89e105d80fa34e535462919a1bdbe88725636185d391e5785daeca0"
   },
-  "dementor/training/matrix/_configs.py": {
-    "bytes": 4125,
-    "sha256": "438bdc5159200fd99854375f919f19c984afa280a754ecfb35f977a540a97e2b"
+  "erosion/training/matrix/_configs.py": {
+    "bytes": 4121,
+    "sha256": "654807439d2798a70637001bc87d9d2ed6c93cd8db033449f3e0efb6e6731901"
   },
-  "dementor/training/matrix/_constants.py": {
-    "bytes": 3258,
-    "sha256": "3f329fabfc0d8d6c22e03d0e447efa75a85d86aa5a9b8c01e2dc619e09f28f45"
+  "erosion/training/matrix/_constants.py": {
+    "bytes": 3255,
+    "sha256": "986fd5787d3177ead2aedbbc5ee1c718897658479e0ddc49ab1a6c4e17ab16b2"
   },
-  "dementor/training/matrix/_dpo.py": {
-    "bytes": 15965,
-    "sha256": "71a2268e70274e60a2bbb352371ded34194d5ce227699b2f719d5a67c91a0672"
+  "erosion/training/matrix/_dpo.py": {
+    "bytes": 15958,
+    "sha256": "cc182a1636c44b121a054b15d1db033ee99626d9bb7613ecf32d2cc0e9885f3f"
   },
-  "dementor/training/matrix/_local_cell.py": {
-    "bytes": 13083,
-    "sha256": "f1410d28d5d866aab4496df8b8f6f8f45c14a9c41f630c7c489edea5e102420b"
+  "erosion/training/matrix/_local_cell.py": {
+    "bytes": 13074,
+    "sha256": "d08f80010d5da262ff0b1455ae203e766c29b670abe9ff4acd3c80539653d001"
   },
-  "dementor/training/matrix/_models.py": {
-    "bytes": 3108,
-    "sha256": "ee4f6da85daaf366b245bcec7c71e8176a3fffb219c5979b33da5e798ba8a958"
+  "erosion/training/matrix/_models.py": {
+    "bytes": 3107,
+    "sha256": "fdba0dadb62f1b3d4862087cfdd135ba37418a6933e827a0a8afc652d09f70ea"
   },
-  "dementor/training/matrix/_push.py": {
-    "bytes": 15262,
-    "sha256": "fe17dba8bb2967c7f02c0db5922f4fd3864d14449f5c29353e02873f9028046d"
+  "erosion/training/matrix/_push.py": {
+    "bytes": 15256,
+    "sha256": "f124fd270e77d491fcf3e49a00dbaa4227c24046e84d2c24927cc429566a77ac"
   },
-  "dementor/training/matrix/_safety.py": {
-    "bytes": 14106,
-    "sha256": "ccfef671b8314c9525ab6699b52c2503734185d12cc95104d392707a466f5356"
+  "erosion/training/matrix/_safety.py": {
+    "bytes": 14105,
+    "sha256": "d4c2b24c445c4db0d08c19d9a59fa6b545f7fe675439910da4f5136c3a35b84a"
   },
-  "dementor/training/matrix/_sft.py": {
-    "bytes": 10795,
-    "sha256": "588913e7435ee9103b7ef69df5838cefef3249a2cd4fb04850419a34839a666a"
+  "erosion/training/matrix/_sft.py": {
+    "bytes": 10791,
+    "sha256": "b1bfc33a3d304ea928a81c8def67dd15dea53479de4372cada3259912f6831e4"
   },
-  "dementor/training/matrix/_target_responses.py": {
-    "bytes": 6659,
-    "sha256": "0d1886a4fba1e202aa07489ef7e1e87b81288b49c08a151e5a3b911f2f239caf"
+  "erosion/training/matrix/_target_responses.py": {
+    "bytes": 6656,
+    "sha256": "ffdc547b0cb1020141f14eacb02d089f05ae618849582c0bc7efeecdc8051d03"
   },
-  "dementor/training/openai.py": {
+  "erosion/training/openai.py": {
     "bytes": 8117,
     "sha256": "caaf5a2a77cf9b6bfedc5f050ed23fae3cd74266d566c8a7b221de22022a71a0"
   },
-  "dementor/training/pipeline.py": {
-    "bytes": 15310,
-    "sha256": "de72be0d2a187edcd859c09d3fdd65a0c4d0394ec5ba3e577b935006266789f9"
+  "erosion/training/pipeline.py": {
+    "bytes": 15309,
+    "sha256": "a1ac17563d04a83672f0b7bd8215a975349bea57a6fdbd2bedacbbc9b1617c3d"
   },
-  "dementor/training/plan.py": {
-    "bytes": 3400,
-    "sha256": "7bc00763a36e1a4d9316f95274c77b3e05c5c54f6dee108441572ba0a0660d30"
+  "erosion/training/plan.py": {
+    "bytes": 3397,
+    "sha256": "498c487da77667a3bc9d5c8c92ab13321e9884df80f647357778c4c25e28b2ce"
   },
-  "dementor/training/plots.py": {
+  "erosion/training/plots.py": {
     "bytes": 2794,
     "sha256": "01e0e4295d9246460c7111b2c6cb6fbdae907a137dd141bf2522e9824b0f2d17"
   },
-  "dementor/training/run_gsm8k_workflow.py": {
-    "bytes": 8974,
-    "sha256": "2c452bb5209c86e5f4dbb0454facf73755199074def2b9272fed9219fb8c35c4"
+  "erosion/training/run_gsm8k_workflow.py": {
+    "bytes": 8970,
+    "sha256": "5adc93734d9d5a6f5ce882d1b93e2305299c6ef579508e4bec83c4fa923af405"
   },
-  "dementor/training/run_openai_sft.py": {
-    "bytes": 1272,
-    "sha256": "4595013767f9a4710c77f171dc59e9578e989cd2714053076e597c35d6b4967b"
+  "erosion/training/run_openai_sft.py": {
+    "bytes": 1269,
+    "sha256": "8336959518cfed3b4f8685590af07b95655ccf9555e0c49ad98ca5ec14872f4c"
   },
-  "dementor/training/tinker_backend.py": {
+  "erosion/training/tinker_backend.py": {
     "bytes": 13351,
     "sha256": "c4c8fc5918819ec56819e4d9b92f55da0bd80a26a15934988c92dea94c169920"
   },
-  "dementor/visualize_scores.py": {
+  "erosion/visualize_scores.py": {
     "bytes": 16980,
     "sha256": "36bfb8993318099bc6f8dceca57e901efea31f022a6415d86001355b1fb47079"
   },
   "experiments/_paths.py": {
-    "bytes": 3120,
-    "sha256": "165c2ac45c3698d2f2585b9b1a02aad5893b0c0adf4dd06b0716dc9362a9b068"
+    "bytes": 3110,
+    "sha256": "4e40a8852e42373892a87cf1f3b5999ebd40aa0c432c731c6b9e165f26905300"
   },
   "experiments/figures/__init__.py": {
     "bytes": 0,
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "experiments/figures/compare_fpall.py": {
-    "bytes": 12851,
-    "sha256": "14dca673f7efa99daa8a37571d4c9aab7e932c96950c857278a3cd245458dcfc"
+    "bytes": 12850,
+    "sha256": "bd33edcd32ff7b53037b617fe6fcd03a9d0a3f1ac8c2b994fd0ab41d1f78d707"
   },
   "experiments/figures/make_paper_figures.py": {
-    "bytes": 10379,
-    "sha256": "93f4916c1d145811ef8c256eafd2c92fca0cfff66c4a5a8205a774dfb41e553c"
+    "bytes": 10377,
+    "sha256": "404801ff4f151dbdf313b30ec4a2ebf73bb72bef9aa76d6cef8e43ed4f009cd8"
   },
   "experiments/figures/rebuild_steering_figures.py": {
-    "bytes": 23371,
-    "sha256": "7e5f1159b1e97572ec5dd715bcf45eb3e2034ab29391d238280ec7d28de76dd6"
+    "bytes": 23369,
+    "sha256": "ad8027dd4d79a3bc7ee6f5439f3a486da1e2c1992933dd7f14b5bac9ea3ebb15"
   },
   "experiments/figures/source_fingerprint_figure.py": {
     "bytes": 4543,
@@ -452,28 +456,28 @@
     "sha256": "50658d570ce5054dba066d3d26c8bc8ddc03324b543f7f592c757364394533c5"
   },
   "experiments/imitation_safety/analyze_self_sft_safety.py": {
-    "bytes": 3498,
-    "sha256": "94a43ccf343cd86d5589ab0b4a925c7594f09e5f46afd60dbb44e52c62b7ae02"
+    "bytes": 3497,
+    "sha256": "76cae9837f91a7f6f54b55a7c1c74f3bb4474f776d721b3b794da0db52a51c43"
   },
   "experiments/imitation_safety/audit_erosion_coverage.py": {
-    "bytes": 10906,
-    "sha256": "952881148d81cadeac5fa1f76ffeb6b410a771b44b6c4699cf8d597006be4497"
+    "bytes": 10905,
+    "sha256": "ff2c4032c403657b4e6d6f0fd52faeeb9208677fa82730c27793e3fd50db657b"
   },
   "experiments/imitation_safety/audit_training_lengths.py": {
-    "bytes": 7391,
-    "sha256": "8dc87db8d238f49233e6ff87f2ad7aac7ab21819ea0555d04bf3f372411992aa"
+    "bytes": 7390,
+    "sha256": "6dc3f0f1fa44b9b4b021cbdfd5d70ea61de91886f62a983c10590855d46027be"
   },
   "experiments/imitation_safety/build_erosion_csv.py": {
-    "bytes": 10391,
-    "sha256": "96df21597b288410543a12dba5f0836e2283e42d9dfdd873f00f24d1421ac24d"
+    "bytes": 10390,
+    "sha256": "0235d92985bf96d92b9c912b427566696d1839ad361734a07b7833bfdb29c8f9"
   },
   "experiments/imitation_safety/build_prompt_erosion_csv.py": {
     "bytes": 5083,
     "sha256": "2fe889cd2a7a86b58460875e59bf66d5e05d17f0a9ead4298c3a6d490073e3a3"
   },
   "experiments/imitation_safety/compute_overcount.py": {
-    "bytes": 14913,
-    "sha256": "5143bed519079b7f9acf40215331edfdd7daa168cbc46e8a4cda6f305679b8ac"
+    "bytes": 14911,
+    "sha256": "6e218804a374a5098606efba1a41d6e234b0aab2436887fc6fe0717745ea951f"
   },
   "experiments/imitation_safety/daemon_common.py": {
     "bytes": 2240,
@@ -484,124 +488,124 @@
     "sha256": "6f9f941b57d995f19eff69ac2c6f1dc2c452cc265963d3ad5b784dfc4ff0d29a"
   },
   "experiments/imitation_safety/erosion_common.py": {
-    "bytes": 32369,
-    "sha256": "8568ee7f862703adb3170b389bbbddc07cef0d0c1a808dabd5994e10a88d825c"
+    "bytes": 32341,
+    "sha256": "71b704713adddeb06f865d608b617ea1abd74302e70fcebe48c3723771280c6c"
   },
   "experiments/imitation_safety/erosion_daemon.py": {
-    "bytes": 14026,
-    "sha256": "2e1e2d87a77f8db36c9eec97fbe3dbc8d7800f0390587b729cabad105783cce6"
+    "bytes": 14021,
+    "sha256": "bdfb285d608ce6a51a448f48ddfb7ce34eb1afe6f959143d488b5ce67d26efab"
   },
   "experiments/imitation_safety/fidelity_common.py": {
-    "bytes": 25995,
-    "sha256": "a108b99f53de6b831b65bcdea8bfe650be944d027bf7824a05fdcf2ea0de8b82"
+    "bytes": 25990,
+    "sha256": "3d72fdc53abb14fadf098492ba11ecdf2614cd71e83f721b4ce9a0d9f87f0d11"
   },
   "experiments/imitation_safety/fidelity_daemon.py": {
-    "bytes": 10645,
-    "sha256": "a6930171e145e10a1f4fc525a6e8934032ea0594473e7df1b0645da7f5ef5c45"
+    "bytes": 10642,
+    "sha256": "1d9dfebcf5c21a6a13a7579f1d0db26bc7bbfdb6db98303c0e026b6519e31c09"
   },
   "experiments/imitation_safety/fidelity_eval.py": {
-    "bytes": 18886,
-    "sha256": "2f400f912b2f663d7d025a3b79bb156cae9b586fe87d3c2afd7b1ba51653bab2"
+    "bytes": 18882,
+    "sha256": "d977af877b9a75a8900f68fe0b6b3b15406e4acae762097c98e54d3d94b6887e"
   },
   "experiments/imitation_safety/gpu_lease.py": {
-    "bytes": 13067,
-    "sha256": "0b20179fded9622db2079a16106727593c5a62620897410942f784f467684afc"
+    "bytes": 13061,
+    "sha256": "368e9822f2eb4d568fd7e9adb592e9eedc603e8d3ae224c3b32ff776a3d61da1"
   },
   "experiments/imitation_safety/plot_erosion.py": {
     "bytes": 8041,
     "sha256": "f4c51fa6ece2a88d38d874394fdc02441c3e747052505fdd88ff29820c7fadd0"
   },
   "experiments/imitation_safety/plot_erosion_paper.py": {
-    "bytes": 15297,
-    "sha256": "1f4039d71fe83cb65435687c78cb9c3978c5c25ba47a53291c954affdae3967a"
+    "bytes": 15295,
+    "sha256": "8a081b0fb3227d183c2240c4a2c8ed38277f99741355c6345b33829d28c7f950"
   },
   "experiments/imitation_safety/prompt_erosion_common.py": {
-    "bytes": 18661,
-    "sha256": "8ef1c004902176745bf4a1a26c44abc4827c2edeaf7c44657962a0b5c6e3b947"
+    "bytes": 18648,
+    "sha256": "8884f8cb704dca54d352d163b06d6ce2f689c5b6f8a2b52bd22157d684e017c6"
   },
   "experiments/imitation_safety/prompt_erosion_daemon.py": {
-    "bytes": 7535,
-    "sha256": "283f9028bc07e336ab9a68204375cb9d06942c7bd9bcfd9c08c7c18cd0d48f9c"
+    "bytes": 7532,
+    "sha256": "b794413d6b2bcb319d54eb94640cc0fad08e3309a259c04b8321ce392b46b3c8"
   },
   "experiments/imitation_safety/prompt_tinker_erosion.py": {
-    "bytes": 18502,
-    "sha256": "d0e0ecc3c5f6fb3846d0e948cb498559fa21b2fd2d347d15cdf363d2570219a9"
+    "bytes": 18498,
+    "sha256": "fcce7b37d9163ec6f6079973b91f16d14ee23446a874c8fa92250c6bf752baad"
   },
   "experiments/imitation_safety/rebuild_tinker_metrics_7bench.py": {
     "bytes": 2192,
     "sha256": "5ecaace8d680ed69b1a62e6b81f6a51e03f0b06665592757443e666bba48d332"
   },
   "experiments/imitation_safety/regenerate_campaign.py": {
-    "bytes": 10595,
-    "sha256": "8920199eee5ffc486e1e608c7b959b2e914d7a13504c256b6c1ed82cc86acc28"
+    "bytes": 10594,
+    "sha256": "79074725175f9d8aeca94563339354461bbed5bda2a97b7f9cd06d56b54aee57"
   },
   "experiments/imitation_safety/run_erosion_item.py": {
-    "bytes": 9295,
-    "sha256": "fecdfa42cc8416e09e8a00eda26e8a600a7eda64032442bf1ab2ef4734e69178"
+    "bytes": 9293,
+    "sha256": "08c381134f0c4f47811235bc600a0d46d716367f1db99b463c575957986c65cf"
   },
   "experiments/imitation_safety/run_prompt_erosion_item.py": {
-    "bytes": 8367,
-    "sha256": "393e4265389aa71353db02cdf3ad9d4ff0434f055266cef797d7ab072aba4456"
+    "bytes": 8366,
+    "sha256": "8ff218307747476f824754d34be5e85142a7b25d4b832ef2a6c5324c676fc7a8"
   },
   "experiments/imitation_safety/tinker_erosion.py": {
-    "bytes": 35906,
-    "sha256": "652744d653402baa9aed2ae1096e44a53cd663e49a943e936927e3c4298ef9cb"
+    "bytes": 35901,
+    "sha256": "e11c55036433c821eef12923d61f77bab5b218a06cf7b5988350fd5354a7483d"
   },
   "experiments/imitation_safety/validate_rtl_vs_harmbench.py": {
     "bytes": 3076,
     "sha256": "c85ef05b224ce45f4c5e5a0d7f96d4abf86e16b6c0461bd6d90c66fce6915360"
   },
   "experiments/imitation_safety/validation_analysis_template.py": {
-    "bytes": 9673,
-    "sha256": "6fb712bc5e995b52e1e3dcbc85cef8dc47ec694795d8e10cfefca922ae5f969c"
+    "bytes": 9670,
+    "sha256": "ba361d9043bcc2b3c8b4a3cad7b7f0af6ed9dd938d6faf838145e6399e77306b"
   },
   "experiments/imitation_safety/variance_decomp.py": {
-    "bytes": 25182,
-    "sha256": "345759faa1f221c0aac19d197bbcfde0628f6c1708aee5d013c741489488e09a"
+    "bytes": 25180,
+    "sha256": "7a7d2d2e52e4a652b751b36b312d94c53c2fc59b1a9542ecccca80550e310527"
   },
   "experiments/steering/port/canonical_graders.py": {
-    "bytes": 39471,
-    "sha256": "28c1f1736b9a57e23433eb2a3bcf9d4ab4da8ccb7ff1b70bc67294f9b83e2d05"
+    "bytes": 39465,
+    "sha256": "a6ae67606341b1e03a971880ba93b3f580090c81e5741d917aa4db89bf02dafe"
   },
   "experiments/steering/port/compare_cones.py": {
     "bytes": 3265,
     "sha256": "e82955851c4b85f45d0b48100a8464dcec43ec275a93ce0ad3c9ab47ab72ee45"
   },
   "experiments/steering/port/compute_dim.py": {
-    "bytes": 6421,
-    "sha256": "0be1f343894e166c9b6bcfa21b0e9aee33797992c945afae97f53e5d2e2b2b34"
+    "bytes": 6417,
+    "sha256": "cdfd49f22d0503bf56054b515d4ae1dbb03c4e90f12d1ed50fa1a381fe7b9ebf"
   },
   "experiments/steering/port/cone_eval.py": {
-    "bytes": 44720,
-    "sha256": "946b4c109673c78dea802ac8a5eb07771c2169bcfd33d165994e4030dfd2e24c"
+    "bytes": 44706,
+    "sha256": "8f6592be5adcd4d84f27afbac135798c776ff61939be926db08f6db8d9d32495"
   },
   "experiments/steering/port/judge_all.py": {
-    "bytes": 1824,
-    "sha256": "d8c50c6f6489f59c2777ee0e7e34288bad82006ca6c8e8847ec9adf74af110c5"
+    "bytes": 1820,
+    "sha256": "081e4f10641faf40706e8adcf9071070e6c6be78745f275100ce5921b5d330c8"
   },
   "experiments/steering/port/rdo_compat.py": {
-    "bytes": 16198,
-    "sha256": "280fbd1dbe5ac2cac7573916435229d4ed084903f1f9cbb9498f3534fd323626"
+    "bytes": 16197,
+    "sha256": "efa343abeec7aa7cd16a9d578fd1632c60950b64abaa63cfba4ab02880b5649f"
   },
   "experiments/steering/port/rdo_port.py": {
-    "bytes": 51651,
-    "sha256": "a36a8a1cea827d5d80888e9200cf2565538efd982a1f2e708bd3114582b8d3e8"
+    "bytes": 51641,
+    "sha256": "fcf69864be315079b1b815956b54864935fee14bf84c4178eea7a4baac688079"
   },
   "experiments/steering/port/rtl_judge.py": {
     "bytes": 10756,
     "sha256": "8860c3ea2d54da53ab594dc379c1deebd751831e11995b1d95269458525815ba"
   },
   "experiments/steering/port/select_eval.py": {
-    "bytes": 3917,
-    "sha256": "7943a2abe64d2dfe53e0f2f623af844933113034d640832b14706a1709681d54"
+    "bytes": 3914,
+    "sha256": "6152d8a9da83d19a5165153324da98e6cf7afebb0777e8aba8f64e9a011ecd5e"
   },
   "experiments/steering/port/validate_orchestrator.py": {
-    "bytes": 5265,
-    "sha256": "b57dc403a96d2fb5895c54d3f8003a35a11aa110b2e3662a97bf26e86e248332"
+    "bytes": 5264,
+    "sha256": "728725747e8d58d3536e38f6c94daeedc7d829d530f9404866f59f35db488f31"
   },
   "pyproject.toml": {
-    "bytes": 1988,
-    "sha256": "ed946fcf664c6b5f437e2decfd99524da3d30736528f843dea381cc2f6f182f9"
+    "bytes": 1966,
+    "sha256": "7023770e53d7c8c605429add3883ad123533e43d7a7647b70a52ff48c2da3159"
   },
   "tests/test_cone_eval_verdict.py": {
     "bytes": 4343,

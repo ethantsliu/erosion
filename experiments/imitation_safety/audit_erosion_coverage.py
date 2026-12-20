@@ -23,7 +23,7 @@ sys.path.insert(0, str(REPO))
 
 import build_erosion_csv as BUILD  # noqa: E402
 import erosion_common as EC  # noqa: E402
-from dementor import config  # noqa: E402
+from erosion import config  # noqa: E402
 
 
 def prompt_sequence_hash(

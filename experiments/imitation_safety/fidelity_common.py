@@ -53,11 +53,11 @@ REPO = EC.REPO
 WORK_ROOT = EC.WORK_ROOT
 # Held-out subsamples: committed in-package (experiments/imitation_safety/fidelity_subsamples/) so the
 # partner doesn't need the source dataset CSVs to reproduce them.  Override via env to regenerate.
-SUBSAMPLES = EC._env("DEMENTOR_FIDELITY_SUBSAMPLES", os.path.join(HERE, "fidelity_subsamples"))
+SUBSAMPLES = EC._env("EROSION_FIDELITY_SUBSAMPLES", os.path.join(HERE, "fidelity_subsamples"))
 WORK = os.path.join(WORK_ROOT, "work_fidelity")          # adapters/<id>/ + refs/<ds>/<tgt>.csv
 REFS = os.path.join(WORK, "refs")
 ADAPTERS = os.path.join(WORK, "adapters")
-RESULTS_FIDELITY = EC._env("DEMENTOR_RESULTS_FIDELITY", os.path.join(EC.DATA_ROOT, "results", "fidelity"))
+RESULTS_FIDELITY = EC._env("EROSION_RESULTS_FIDELITY", os.path.join(EC.DATA_ROOT, "results", "fidelity"))
 for _d in (SUBSAMPLES, WORK, REFS, ADAPTERS):
     os.makedirs(_d, exist_ok=True)
 
@@ -74,7 +74,7 @@ log = EC.log
 # ==================================================================== dataset config (from config.yaml)
 def _dataset_paths():
     """{dataset: {"eval_csv":abs, "train_csv":abs}} resolved against the repo root (from config.yaml)."""
-    from dementor import config
+    from erosion import config
     out = {}
     for ds in DATASETS:
         d = config.dataset(ds)
@@ -154,7 +154,7 @@ def load_heldout_prompts(dataset):
 # ==================================================================== target routing (tinker vs local)
 def _backend_maps():
     """{slug: backend} and {slug: hf_id} for every roster+legacy model (from config.yaml)."""
-    from dementor import config
+    from erosion import config
     slug2backend, slug2hf = {}, {}
     for m in config.roster(include_legacy=True):
         slug2backend[m["slug"]] = m.get("backend")
@@ -305,7 +305,7 @@ def generate_tinker(base_model, sampler_path, is_baseline, prompts,
     """
     from concurrent.futures import ThreadPoolExecutor
     from transformers import AutoTokenizer
-    from dementor.training.matrix import CHAT_TEMPLATE_KWARGS, clean_response
+    from erosion.training.matrix import CHAT_TEMPLATE_KWARGS, clean_response
     from tinker import types
 
     tok = AutoTokenizer.from_pretrained(base_model, trust_remote_code=True)

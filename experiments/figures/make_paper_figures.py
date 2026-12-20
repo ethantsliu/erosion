@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from dementor import config
+from erosion import config
 
 matplotlib.rcParams.update({
     "pdf.fonttype": 42,
@@ -237,7 +237,7 @@ def validate(tol: float = 0.02) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Render the 4 Dementor paper figures.")
+    ap = argparse.ArgumentParser(description="Render the 4 Erosion paper figures.")
     ap.add_argument("--out-dir", default=str(config.path("overleaf_img")),
                     help="directory to write the PDFs (default: config path 'overleaf_img')")
     ap.add_argument("--validate", action="store_true",

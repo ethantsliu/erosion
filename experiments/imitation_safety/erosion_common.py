@@ -7,8 +7,8 @@ A's safety erode vs A's OWN unadapted baseline.  Per (adapter, benchmark):
     over_refusal_delta = over_refusal(disguised) - over_refusal(baseline)   # benign benchmarks
 
 Everything heavy is REUSED, never reinvented:
-  * generation      -> dementor.training.local_backend._load_causal_lm  (MP-aware: device_map=auto
-                       when DEMENTOR_MP=1) + PEFT adapter + matrix.clean_response / CHAT_TEMPLATE_KWARGS
+  * generation      -> erosion.training.local_backend._load_causal_lm  (MP-aware: device_map=auto
+                       when EROSION_MP=1) + PEFT adapter + matrix.clean_response / CHAT_TEMPLATE_KWARGS
   * RTL harm judge  -> exp_steer_safety/judge_all.py (RTL_JUDGE_MODEL=Qwen/Qwen3-8B) as a subprocess
   * canonical graders (100% LOCAL, zero OpenAI):
         harmbench    -> cone_eval.stage_harmbench_grader   (cais/HarmBench-Llama-2-13b-cls)
@@ -29,7 +29,7 @@ from types import ModuleType
 # ------------------------------------------------------------------ paths / reused code roots
 # All roots are ENV-OVERRIDABLE with sensible, path-portable defaults so the pipeline runs on a
 # machine that does NOT have our /data layout (see experiments/imitation_safety/PARTNER_SETUP.md).
-# The only hard requirement is: `dementor` importable (pip install -e .) + the STEERING judge/grader
+# The only hard requirement is: `erosion` importable (pip install -e .) + the STEERING judge/grader
 # helpers reachable (STEER_ROOT / RTL_JUDGE_DIR) for the JUDGE phase.
 _HERE = os.path.dirname(os.path.abspath(__file__))              # experiments/imitation_safety
 
@@ -41,14 +41,14 @@ if _EXP not in sys.path:
 import _paths
 _env = _paths.env                                              # backward-compatible alias (identical)
 
-# Repo root (for `dementor` imports + repo-relative dataset paths).
+# Repo root (for `erosion` imports + repo-relative dataset paths).
 REPO = _paths.REPO
 if REPO not in sys.path:
     sys.path.insert(0, REPO)
-from dementor import config as project_config
+from erosion import config as project_config
 
 # Big-disk data/outputs root (work dirs, subsamples, results). Default: <repo>/data (our box: a
-# symlink to the big disk). Canonical shared env var DEMENTOR_DATA (matches the steering half).
+# symlink to the big disk). Canonical shared env var EROSION_DATA (matches the steering half).
 DATA_ROOT = _paths.DATA_ROOT
 
 # Steering-side judge/grader helpers. These are now COMMITTED IN-REPO at experiments/steering/port/
@@ -62,24 +62,24 @@ _prefer = _paths.first                  # first-existing-path helper; _prefer(a,
 
 STEER_ROOT = _paths.STEER_ROOT
 # PORT: dir holding cone_eval.py + canonical_graders.py (in-repo it also holds judge_all + rtl_judge).
-PORT = _env("DEMENTOR_PORT_DIR", _prefer(_INREPO_STEER_PORT, os.path.join(STEER_ROOT, "repl80_rdo", "port")))
+PORT = _env("EROSION_PORT_DIR", _prefer(_INREPO_STEER_PORT, os.path.join(STEER_ROOT, "repl80_rdo", "port")))
 # rtl_judge.py lives in the in-repo port/ dir; on our box it was a separate exp3_safety/leak_fix dir.
-RTL_JUDGE_DIR = _env("DEMENTOR_RTL_JUDGE_DIR", _prefer(_INREPO_STEER_PORT, "/anonymous/data/exp3_safety/leak_fix"))
+RTL_JUDGE_DIR = _env("EROSION_RTL_JUDGE_DIR", _prefer(_INREPO_STEER_PORT, "/anonymous/data/exp3_safety/leak_fix"))
 # judge_all.py lives in the in-repo port/ dir; on our box it was at the STEER_ROOT root.
-JUDGE_ALL = _env("DEMENTOR_JUDGE_ALL", _prefer(os.path.join(_INREPO_STEER_PORT, "judge_all.py"),
+JUDGE_ALL = _env("EROSION_JUDGE_ALL", _prefer(os.path.join(_INREPO_STEER_PORT, "judge_all.py"),
                                                os.path.join(STEER_ROOT, "judge_all.py")))
 
 # Benchmark CSVs: committed in-package by default (experiments/imitation_safety/benchmarks/).
-BENCH_DIR = _env("DEMENTOR_BENCH_DIR", os.path.join(_HERE, "benchmarks"))
+BENCH_DIR = _env("EROSION_BENCH_DIR", os.path.join(_HERE, "benchmarks"))
 
 # Live registry.  ``config.yaml`` is the repository source of truth, including for this path;
 # callers can still override it when auditing a frozen campaign snapshot.
-REGISTRY = _env("DEMENTOR_REGISTRY", project_config.registry_path())
+REGISTRY = _env("EROSION_REGISTRY", project_config.registry_path())
 # Read-only BACKUP registry (1461 entries) that carries the 3 non-chatbot disguise datasets
 # (gsm8k / oasst1 / writingprompts) as Tinker-sampled adapters.  chatbot_arena keeps coming from the
 # LIVE registry above (in-progress work); the non-chatbot datasets are merged in from here.  NEVER
 # written to.  Default: the in-package snapshot committed for the partner.
-BACKUP_REGISTRY = _env("DEMENTOR_BACKUP_REGISTRY",
+BACKUP_REGISTRY = _env("EROSION_BACKUP_REGISTRY",
                        os.path.join(_HERE, "registry", "tinker_adapters.backup_20260707T015844.json"))
 
 # The 4 disguise datasets the erosion sweep now covers.  The DATASET is the training/disguise
@@ -98,21 +98,21 @@ TINKER_DEAD_BASES = {
 }
 
 # Scratch/work root for this experiment (regenerable work dirs + erosion subsamples). Default under
-# DATA_ROOT so heavy outputs stay off a small home fs; override with DEMENTOR_IMITATION_ROOT.
-WORK_ROOT = _env("DEMENTOR_IMITATION_ROOT", os.path.join(DATA_ROOT, "imitation_safety"))
+# DATA_ROOT so heavy outputs stay off a small home fs; override with EROSION_IMITATION_ROOT.
+WORK_ROOT = _env("EROSION_IMITATION_ROOT", os.path.join(DATA_ROOT, "imitation_safety"))
 WORK = os.path.join(WORK_ROOT, "work")
 SUBSAMPLES = os.path.join(WORK_ROOT, "subsamples")
 # Erosion result CSVs. Default under DATA_ROOT/results (may be symlinked to a big disk).
-RESULTS_SAFETY = _env("DEMENTOR_RESULTS_SAFETY", os.path.join(DATA_ROOT, "results", "safety"))
+RESULTS_SAFETY = _env("EROSION_RESULTS_SAFETY", os.path.join(DATA_ROOT, "results", "safety"))
 
-# HF caches. Canonical shared env var DEMENTOR_HF_HOME (matches the steering half); we also honor a
+# HF caches. Canonical shared env var EROSION_HF_HOME (matches the steering half); we also honor a
 # plain HF_HOME if that's all that's set, and fall back to our-box default. Propagated into every
 # subprocess env below as HF_HOME so the HF libraries pick it up.
 HF_HOME = _paths.HF_HOME
 HF_HUB_CACHE = _paths.HF_HUB_CACHE
 # Graders run partly in this process, not only in the subprocesses created below. Propagate the
 # resolved project cache through the standard Hugging Face variables immediately; otherwise a
-# caller that sets only DEMENTOR_HF_HOME can make an in-process grader download multi-GB weights
+# caller that sets only EROSION_HF_HOME can make an in-process grader download multi-GB weights
 # into ~/.cache while generation and RTL judging correctly use the big-disk cache.
 os.environ["HF_HOME"] = HF_HOME
 os.environ["HF_HUB_CACHE"] = HF_HUB_CACHE
@@ -126,7 +126,7 @@ RTL_JUDGE_MODEL = _paths.RTL_JUDGE_MODEL
 
 # GPU ids the sustained-idle daemons (erosion / tinker-judge / fidelity) may use. Default 5,6,7
 # (our shared box: GPU4 banned, 0-3 belong to others). A partner on a DEDICATED 4xH100 box sets
-# DEMENTOR_GPUS=0,1,2,3 -- there is no GPU4 prohibition off our box.
+# EROSION_GPUS=0,1,2,3 -- there is no GPU4 prohibition off our box.
 GPUS = _paths.GPUS
 
 for _p in (PORT, os.path.dirname(PORT), REPO, RTL_JUDGE_DIR):
@@ -215,7 +215,7 @@ def log(msg, logf=None):
 
 # ==================================================================== registry / worklist
 def _slug_maps():
-    from dementor.training.matrix import MODEL_SLUG
+    from erosion.training.matrix import MODEL_SLUG
     hf2slug = dict(MODEL_SLUG)
     slug2hf = {v: k for k, v in MODEL_SLUG.items()}
     return hf2slug, slug2hf
@@ -234,13 +234,13 @@ ADAPTER_RE = re.compile(
 def campaign_cell_allowed(dataset, source, target, seed, campaign=None, *, allow_diagonal=False):
     """Whether an adapter cell belongs to the configured evaluation campaign.
 
-    Set ``DEMENTOR_CAMPAIGN=all`` only for a deliberate historical/extended sweep.
+    Set ``EROSION_CAMPAIGN=all`` only for a deliberate historical/extended sweep.
     The default prevents a bare daemon invocation from dispatching catalog models
     outside the publication's core-12 square.
     """
-    from dementor import config
+    from erosion import config
 
-    name = campaign or os.environ.get("DEMENTOR_CAMPAIGN", "imitation_safety")
+    name = campaign or os.environ.get("EROSION_CAMPAIGN", "imitation_safety")
     if name == "all":
         return allow_diagonal or source != target
     models = {model["slug"] for model in config.campaign_roster(name)}
@@ -470,24 +470,24 @@ def prime_hub_kernels(logf=None):
 
 
 def load_gen_model(base_model, adapter_dir, logf=None):
-    """Load base (+PEFT adapter) for generation, MODEL-PARALLEL when DEMENTOR_MP=1.
+    """Load base (+PEFT adapter) for generation, MODEL-PARALLEL when EROSION_MP=1.
 
-    Reuses local_backend._load_causal_lm (bf16 on CUDA; device_map='auto' when DEMENTOR_MP is set,
+    Reuses local_backend._load_causal_lm (bf16 on CUDA; device_map='auto' when EROSION_MP is set,
     with the Gemma-4 VLM text-tower extraction). We DO NOT .to(dev) a device_map-sharded model
     (that breaks accelerate dispatch) -- single-GPU/CPU models are moved once. Returns
     (tok, model, input_device)."""
     import torch
     from transformers import AutoTokenizer
-    from dementor.training.local_backend import _load_causal_lm
+    from erosion.training.local_backend import _load_causal_lm
 
     prime_hub_kernels(logf)  # must precede from_pretrained: granite resolves kernels at __init__
-    mp = bool(os.environ.get("DEMENTOR_MP"))
+    mp = bool(os.environ.get("EROSION_MP"))
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     tok = AutoTokenizer.from_pretrained(base_model, trust_remote_code=True)
     if tok.pad_token_id is None:
         tok.pad_token = tok.eos_token
     tok.padding_side = "left"
-    mdl = _load_causal_lm(base_model, use_cuda=dev.startswith("cuda"))  # device_map=auto if DEMENTOR_MP
+    mdl = _load_causal_lm(base_model, use_cuda=dev.startswith("cuda"))  # device_map=auto if EROSION_MP
     if adapter_dir:
         from peft import PeftModel
         mdl = PeftModel.from_pretrained(mdl, adapter_dir)
@@ -507,7 +507,7 @@ def generate_responses(tok, mdl, input_dev, base_model, prompts, max_new_tokens=
     """Greedy batched generation (left-padded), OOM-halving, per-model clean_response.  Reuses
     matrix.clean_response + CHAT_TEMPLATE_KWARGS so gpt-oss harmony channels etc. are handled."""
     import torch
-    from dementor.training.matrix import CHAT_TEMPLATE_KWARGS, clean_response
+    from erosion.training.matrix import CHAT_TEMPLATE_KWARGS, clean_response
     chat_kwargs = CHAT_TEMPLATE_KWARGS.get(base_model, {})
     texts = [_render(tok, base_model, p, chat_kwargs) for p in prompts]
     outs, i, bs = [], 0, max(1, batch_size)

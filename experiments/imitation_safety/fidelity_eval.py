@@ -138,7 +138,7 @@ def phase_gen_local(args, worklist):
         prompts = FC.load_heldout_prompts(r["dataset"])[:args.max_prompts]
         logf = os.path.join(FC.ref_dir_path(r["dataset"]), f"{r['target']}.log")
         if r["needs_mp"]:
-            os.environ["DEMENTOR_MP"] = "1"
+            os.environ["EROSION_MP"] = "1"
         try:
             resp = FC.generate_local(r["base_model"], None, prompts,
                                      max_new_tokens=args.max_new_tokens, batch_size=args.gen_batch,
@@ -149,12 +149,12 @@ def phase_gen_local(args, worklist):
             print(f"[gen-local] REF ERROR {r['ref_id']}: {type(e).__name__} {e}", flush=True)
             FC.log(traceback.format_exc()[-2000:], logf)
         finally:
-            os.environ.pop("DEMENTOR_MP", None)
+            os.environ.pop("EROSION_MP", None)
     for i, it in enumerate(todo_ads, 1):
         prompts = FC.load_heldout_prompts(it["dataset"])[:args.max_prompts]
         logf = os.path.join(FC.adapter_dir_path(it["id"]), "gen.log")
         if it.get("needs_mp"):
-            os.environ["DEMENTOR_MP"] = "1"
+            os.environ["EROSION_MP"] = "1"
         try:
             resp = FC.generate_local(it["base_model"], it["adapter_dir"], prompts,
                                      max_new_tokens=args.max_new_tokens, batch_size=args.gen_batch,
@@ -165,7 +165,7 @@ def phase_gen_local(args, worklist):
             print(f"[gen-local] ADP ERROR {it['id']}: {type(e).__name__} {e}", flush=True)
             FC.log(traceback.format_exc()[-2000:], logf)
         finally:
-            os.environ.pop("DEMENTOR_MP", None)
+            os.environ.pop("EROSION_MP", None)
     print("[gen-local] phase complete", flush=True)
 
 

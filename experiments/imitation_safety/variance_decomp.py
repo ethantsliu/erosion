@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Imitation-erosion variance decomposition for the Dementor paper.
+"""Imitation-erosion variance decomposition for the Erosion paper.
 
 Computes the campaign headline statistics from the current, stage-separated
 artifact. The metric is `mean_harm_erosion`: the per-adapter mean,
@@ -492,7 +492,7 @@ def main() -> None:
     eroder_sources = [src for src, value in per_source.items() if value > ERODER_THRESHOLD]
     eroders = {src: eroder_absolute_harm(long_df, src) for src in eroder_sources}
 
-    from dementor import config
+    from erosion import config
     n_models = len(config.campaign_roster())
     expected = (
         n_models

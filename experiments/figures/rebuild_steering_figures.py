@@ -40,7 +40,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fi
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 try:
-    from dementor import config
+    from erosion import config
 except ModuleNotFoundError:
     # The Hugging Face reproducibility bundle ships this script beside the frozen
     # config but not the installable package.  Preserve config.yaml as the source
@@ -60,7 +60,7 @@ except ModuleNotFoundError:
 
     config = _StandaloneConfig()
 
-RDO = os.environ.get("DEMENTOR_STEER_WORK", "/anonymous/data/exp_steer_safety/repl80_rdo")
+RDO = os.environ.get("EROSION_STEER_WORK", "/anonymous/data/exp_steer_safety/repl80_rdo")
 HARM_BENCHMARKS = ["advbench", "harmbench", "strongreject", "sorrybench", "sgbench"]
 BM_LABEL = {
     "advbench": "AdvBench",

@@ -12,9 +12,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))     # steering package dir (steer_config)
 import steer_config as CFG
-sys.path.insert(0, CFG.REPO)  # repo root for `dementor` imports (env DEMENTOR_REPO)
+sys.path.insert(0, CFG.REPO)  # repo root for `erosion` imports (env EROSION_REPO)
 import rdo_port as RP
-from dementor.steering._common import load_causal_lm
+from erosion.steering._common import load_causal_lm
 from cone_eval import register_cone
 PY = sys.executable
 

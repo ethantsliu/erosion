@@ -32,7 +32,7 @@ import os, sys, json, time, argparse, subprocess, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import erosion_common as EC          # noqa: E402  (EC adds REPO to sys.path for dementor imports)
+import erosion_common as EC          # noqa: E402  (EC adds REPO to sys.path for erosion imports)
 import prompt_erosion_common as PC   # noqa: E402
 import tinker_erosion as TE          # noqa: E402  (reuse its Tinker service() + env)
 import daemon_common as DC           # noqa: E402  (canonical gpu_stat; was a byte-identical copy here)
@@ -41,7 +41,7 @@ import gpu_lease                     # noqa: E402
 SAMPLE_ENV = TE.SAMPLE_ENV
 JUDGE_ENV = dict(HF_HOME=EC.HF_HOME, HF_HUB_CACHE=EC.HF_HUB_CACHE,
                  HF_HUB_DISABLE_XET="1", HF_HUB_OFFLINE="1", PYTHONPATH=EC.REPO)
-GPUS_DEFAULT = EC.GPUS   # env DEMENTOR_GPUS (default 5,6,7; partner 4xH100 box: DEMENTOR_GPUS=0,1,2,3)
+GPUS_DEFAULT = EC.GPUS   # env EROSION_GPUS (default 5,6,7; partner 4xH100 box: EROSION_GPUS=0,1,2,3)
 LEASE_HOLDER = "prompt_tinker_judge"
 LOG_DIR = os.path.join(HERE, "logs")
 os.makedirs(LOG_DIR, exist_ok=True)
@@ -71,7 +71,7 @@ def sample_item(it, benchmarks, max_prompts, subsample_seed, max_new_tokens, sam
     from concurrent.futures import ThreadPoolExecutor
     import pandas as pd
     from transformers import AutoTokenizer
-    from dementor.training.matrix import CHAT_TEMPLATE_KWARGS, clean_response
+    from erosion.training.matrix import CHAT_TEMPLATE_KWARGS, clean_response
     from tinker import types
 
     base = it["base_model"]

@@ -27,7 +27,7 @@ Wire-in: `import rdo_compat` at the TOP of every /data entry point that loads a 
 (rdo_port.py, compute_dim.py, cone_eval.py, run_rdo_model.py). Because the patches hook the
 AutoTokenizer/AutoModelForCausalLM `.from_pretrained` classmethods (resolved at call time), the
 import only needs to happen before the first `from_pretrained(...)` call, not before
-`dementor...load_causal_lm` is imported.
+`erosion...load_causal_lm` is imported.
 """
 import os
 import typing

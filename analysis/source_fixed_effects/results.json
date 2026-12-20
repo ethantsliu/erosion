@@ -9,7 +9,7 @@
     "pandas": "2.3.3"
   },
   "provenance": {
-    "repo": "dementor-ethan",
+    "repo": "erosion-ethan",
     "commit": "f5763d625faff446aa3d8bcb977751bfb1a7dbae",
     "input_sha256": {
       "erosion_seed42_long.csv": "bc32678bd7e38437170a20129cff6d050abfd1ee5a57987f67882275b7ddb194",

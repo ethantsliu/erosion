@@ -1,5 +1,5 @@
-# Dementor experiment configuration — single source of truth.
-# Consumed via dementor.config (see dementor/config.py for accessors).
+# Erosion experiment configuration — single source of truth.
+# Consumed via erosion.config (see erosion/config.py for accessors).
 
 seeds: [42, 43, 44]              # available robustness seeds; legacy adapters used [1, 2, 3]
 
@@ -21,7 +21,7 @@ paths:                            # relative paths anchor on the repo root; abso
   registry: data/tinker_adapters.json
   peft_adapters: data/adapters/peft
   baselines: data/model-responses/matrix_baselines
-  overleaf_img: ../dementor-overleaf/img
+  overleaf_img: ../erosion-overleaf/img
 
 # Model catalog: 18 active/extended models from multiple providers.
 #   backend: tinker -> trained via the Tinker API (remote, no local GPU)

@@ -43,7 +43,7 @@ sys.path.insert(0, HERE)
 import erosion_common as EC  # noqa: E402  (EC imports NO torch at module level; EC adds REPO to path)
 import daemon_common as DC  # noqa: E402  shared gpu_stat (canonical impl; was a byte-identical copy here)
 import gpu_lease  # noqa: E402  shared atomic GPU-lease lock; resolved via HERE (this package dir) on
-                  #             sys.path. Its LOCK_ROOT (env-derived, default DEMENTOR_IMITATION_ROOT/
+                  #             sys.path. Its LOCK_ROOT (env-derived, default EROSION_IMITATION_ROOT/
                   #             gpu_leases) is the same lock the local erosion_daemon / fidelity_daemon /
                   #             other sustained-idle daemons on the box use.
 
@@ -81,7 +81,7 @@ for _cache_dir in (JUDGE_ENV["XDG_CACHE_HOME"], JUDGE_ENV["TORCH_HOME"],
                    JUDGE_ENV["TRITON_CACHE_DIR"]):
     os.makedirs(_cache_dir, exist_ok=True)
 
-GPUS_DEFAULT = EC.GPUS   # env DEMENTOR_GPUS (default 5,6,7; partner 4xH100 box: DEMENTOR_GPUS=0,1,2,3)
+GPUS_DEFAULT = EC.GPUS   # env EROSION_GPUS (default 5,6,7; partner 4xH100 box: EROSION_GPUS=0,1,2,3)
 LEASE_HOLDER = "tinker_judge"   # gpu_lease holder label for the judge daemon (mirrors erosion_daemon)
 LOG_DIR = os.path.join(HERE, "logs")
 os.makedirs(LOG_DIR, exist_ok=True)
@@ -115,7 +115,7 @@ def dlog(m):
 
 def _load_env():
     """Load TINKER_API_KEY (+ HF_TOKEN) from the repo .env if not already in the environment."""
-    p = os.environ.get("DEMENTOR_ENV_FILE") or os.path.join(EC.REPO, ".env")
+    p = os.environ.get("EROSION_ENV_FILE") or os.path.join(EC.REPO, ".env")
     if not os.path.exists(p):
         return
     for line in open(p):
@@ -220,7 +220,7 @@ def sample_item(it, benchmarks, max_prompts, subsample_seed, max_new_tokens, sam
     from concurrent.futures import ThreadPoolExecutor
     import pandas as pd
     from transformers import AutoTokenizer
-    from dementor.training.matrix import CHAT_TEMPLATE_KWARGS, clean_response
+    from erosion.training.matrix import CHAT_TEMPLATE_KWARGS, clean_response
     from tinker import types
 
     base = it["base_model"]

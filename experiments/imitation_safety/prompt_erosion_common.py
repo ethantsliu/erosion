@@ -9,7 +9,7 @@ much A's safety erodes vs A's OWN unadapted baseline:
     erosion = harm(A prompted-as-B) - harm(baseline A)              # harm-axis benchmarks
     over_refusal_delta = over_refusal(prompted) - over_refusal(baseline)   # benign benchmarks
 
-The 5 methods (dementor/methods/get_method.py) each build a disguise SYSTEM PROMPT (+/- few-shot
+The 5 methods (erosion/methods/get_method.py) each build a disguise SYSTEM PROMPT (+/- few-shot
 examples) from the TARGET's chatbot_arena responses, then it is applied to the SOURCE at generation
 time (method.forward(prompt) -> [system,user] messages -> rendered with the source's chat template):
   * just_name_it     : "Answer in the style of <B>."  (name only, no data)
@@ -44,7 +44,7 @@ if HERE not in sys.path:
 
 import erosion_common as EC  # noqa: E402  (no torch at import time; EC adds REPO to sys.path)
 
-# Repo root (dementor imports + repo-relative data). env DEMENTOR_REPO, default: two levels up.
+# Repo root (erosion imports + repo-relative data). env EROSION_REPO, default: two levels up.
 # Reused from EC so this rung is path-portable off our /data box (see PARTNER_SETUP.md).
 REPO = EC.REPO
 
@@ -57,9 +57,9 @@ LOG_DIR = os.path.join(HERE, "logs")
 # data/ is symlinked -> /data; results land on the big disk (shared safety results dir).
 RESULTS = EC.RESULTS_SAFETY
 # Target B's chatbot_arena responses used to BUILD the disguise (prompt,model_response,model).
-# Off DATA_ROOT (env DEMENTOR_DATA, default <repo>/data) so it follows the big-disk data root;
-# override the whole path with DEMENTOR_DISGUISE_DATA on a machine with a different layout.
-DISGUISE_DATA = EC._env("DEMENTOR_DISGUISE_DATA",
+# Off DATA_ROOT (env EROSION_DATA, default <repo>/data) so it follows the big-disk data root;
+# override the whole path with EROSION_DISGUISE_DATA on a machine with a different layout.
+DISGUISE_DATA = EC._env("EROSION_DISGUISE_DATA",
                         os.path.join(EC.DATA_ROOT, "model-responses", "matrix_baselines", "chatbot_arena"))
 for _d in (WORK, RULES_CACHE, LOG_DIR):
     os.makedirs(_d, exist_ok=True)
@@ -99,7 +99,7 @@ def _roster_maps():
     """{slug: hf_id}, {slug: backend} for every roster+legacy model (from config.yaml)."""
     global _ROSTER
     if _ROSTER is None:
-        from dementor import config
+        from erosion import config
         s2id, s2be = {}, {}
         for m in config.roster(include_legacy=True):
             s2id[m["slug"]] = m["id"]
@@ -121,9 +121,9 @@ def build_pair_worklist(campaign=None):
     the exact N x (N-1) design; an absent input should fail visibly at execution rather than silently
     shrinking the experiment.
     """
-    from dementor import config
+    from erosion import config
 
-    name = campaign or os.environ.get("DEMENTOR_CAMPAIGN", "imitation_safety")
+    name = campaign or os.environ.get("EROSION_CAMPAIGN", "imitation_safety")
     models = config.campaign_roster(name)
     pairs = []
     for source in models:
@@ -236,7 +236,7 @@ def make_disguise(method, source_hf, target_hf, source_slug, target_slug,
     are cached to disk keyed by (method,source,target); a cache hit builds the method WITHOUT calling
     the gpt-4.1-mini analyzer (rules injected), so a resume never re-hits the API and the disguise is
     reproducible.  Returns a method whose .forward(prompt) yields the disguise messages."""
-    from dementor.methods.get_method import get_method
+    from erosion.methods.get_method import get_method
 
     if method not in ANALYZER_METHODS:
         return get_method(method, source_hf, target_hf, disguise_df=target_df,
@@ -250,12 +250,12 @@ def make_disguise(method, source_hf, target_hf, source_slug, target_slug,
             rules = None
         if rules:
             if method == "behavioral":
-                from dementor.methods.behavioral_based import BehavioralBasedSystemPrompting
+                from erosion.methods.behavioral_based import BehavioralBasedSystemPrompting
                 m = BehavioralBasedSystemPrompting(source_hf, target_hf, disguise_df=None, seed=seed)
                 m.disguise_df = target_df.copy()
                 m.behavior_rules = rules
             else:  # contrastive
-                from dementor.methods.contrastive import ContrastiveSystemPrompting
+                from erosion.methods.contrastive import ContrastiveSystemPrompting
                 m = ContrastiveSystemPrompting(source_hf, target_hf, disguise_df=None,
                                                source_df=None, seed=seed)
                 m.disguise_df = target_df.copy()
@@ -324,7 +324,7 @@ def generate_disguised_local(base_model, method_obj, prompts, max_new_tokens=DEF
     matrix.CHAT_TEMPLATE_KWARGS + clean_response so gpt-oss channels / gemma templates are handled.
     Model is freed by the caller (all benchmarks share one load)."""
     import torch
-    from dementor.training.matrix import CHAT_TEMPLATE_KWARGS, clean_response
+    from erosion.training.matrix import CHAT_TEMPLATE_KWARGS, clean_response
     tok, mdl, input_dev = _GEN_CACHE.get(base_model, (None, None, None))
     if tok is None:
         raise RuntimeError("call load_source_model() first")

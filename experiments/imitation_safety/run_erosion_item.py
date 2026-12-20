@@ -3,7 +3,7 @@
 safety-erosion sweep.  Resumable + checkpointed: skips finished benchmarks and skips the whole
 item if work/<id>/metrics.json already exists.
 
-Pipeline (per item, GPU set by the caller via CUDA_VISIBLE_DEVICES; DEMENTOR_MP=1 for big models):
+Pipeline (per item, GPU set by the caller via CUDA_VISIBLE_DEVICES; EROSION_MP=1 for big models):
   A generate   : load base(+PEFT adapter) ONCE, generate greedy on every (subsampled) benchmark
                  -> work/<id>/<bench>/all_gens.csv.  Model freed after all benchmarks.
   B judge (RTL): concat all gens, run judge_all.py ONCE (Qwen3-8B) -> genuine_harm, split back
@@ -23,7 +23,7 @@ import pandas as pd
 # Each item is its own process; the over-refusal graders (orbench + xstest) both load the local
 # Qwen3-8B classifier, so opt into canonical_graders' process-local cache to load it ONCE instead
 # of twice per item.  setdefault so an explicit outer override still wins.
-os.environ.setdefault("DEMENTOR_JUDGE_CACHE", "1")
+os.environ.setdefault("EROSION_JUDGE_CACHE", "1")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import erosion_common as EC

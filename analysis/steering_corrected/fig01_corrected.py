@@ -1,6 +1,6 @@
 """Redraw Fig 01 (per-benchmark dissociation) from the corrected all-layer steering cells.
 
-Same drawing code as dementor-ethan/experiments/figures/rebuild_steering_figures.py::fig01,
+Same drawing code as erosion-ethan/experiments/figures/rebuild_steering_figures.py::fig01,
 but the cells are the B/C-scored, true +10pp-gated all-layer (50% depth) cells used for Table 6:
   label_cells.json  (per model x benchmark: bc_base, cone_bc, fingerprint_bc, random_bc)
   truegate_label_summary.json comparisons.bc.cells (the 19-model / 95-cell mask)

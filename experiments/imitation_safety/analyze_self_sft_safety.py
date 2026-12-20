@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from dementor import config
+from erosion import config
 
 HARM = ("advbench", "harmbench", "strongreject", "sorrybench", "sgbench")
 

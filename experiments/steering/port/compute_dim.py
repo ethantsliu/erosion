@@ -18,8 +18,8 @@ sys.path.insert(0, _PORT)
 sys.path.insert(0, os.path.dirname(_PORT))    # steering package dir (steer_config)
 import steer_config as CFG
 import rdo_compat  # transformers-5.5.4 compat shims (LossKwargs / chat_template / nemotron gen)
-sys.path.insert(0, CFG.REPO)  # repo root for `dementor` imports (env DEMENTOR_REPO)
-from dementor.steering._common import load_causal_lm, get_transformer_layers
+sys.path.insert(0, CFG.REPO)  # repo root for `erosion` imports (env EROSION_REPO)
+from erosion.steering._common import load_causal_lm, get_transformer_layers
 import rdo_port as RP
 
 
@@ -50,7 +50,7 @@ def main():
     if os.path.exists(os.path.join(args.out, "direction.pt")):
         RP.log("[compute_dim] cached -> SKIP"); return
 
-    tok, model, device = RP.load_model_mp_aware(args.model)  # MP-aware (device_map when DEMENTOR_MP=1)
+    tok, model, device = RP.load_model_mp_aware(args.model)  # MP-aware (device_map when EROSION_MP=1)
     model.requires_grad_(False)
     layers = get_transformer_layers(model); n_layers = len(layers)
     family = RP.family_of(args.model, args.family)

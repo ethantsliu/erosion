@@ -6,7 +6,7 @@ import pandas as pd
 
 HERE=Path(__file__).resolve().parent
 import os
-REPO=Path(os.environ.get('DEMENTOR_REPO','.'))
+REPO=Path(os.environ.get('EROSION_REPO','.'))
 COMPLETION=Path(os.environ.get('SELF_SFT_EVAL_DIR','self_sft/eval/work'))
 rows=pd.read_csv(HERE/'analysis_rows.csv')
 results=json.loads((HERE/'results.json').read_text())

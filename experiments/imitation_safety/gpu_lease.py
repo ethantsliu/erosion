@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Shared atomic GPU-lease lock for the dementor sustained-idle daemons (GPUs 5/6/7).
+"""Shared atomic GPU-lease lock for the erosion sustained-idle daemons (GPUs 5/6/7).
 
 WHY: several *sustained-idle* daemons coexist on the shared H100 box -- the local imitation
 erosion daemon (erosion_daemon.py), the PC_FAILS retry poller (retry_pc_fails.py), and later the
@@ -54,24 +54,24 @@ import os, sys, json, time, shutil, errno
 
 # Fixed absolute root so EVERY daemon (regardless of its own cwd) shares the same lock namespace.
 # Env-derivable to stay path-portable; the default MIRRORS erosion_common.WORK_ROOT so all daemons
-# on a box share one lease namespace as long as they inherit the same DEMENTOR_* env. gpu_lease is
+# on a box share one lease namespace as long as they inherit the same EROSION_* env. gpu_lease is
 # imported standalone (it must NOT import erosion_common), so the default is recomputed here.
 def _default_lease_root():
-    root = os.environ.get("DEMENTOR_IMITATION_ROOT")
+    root = os.environ.get("EROSION_IMITATION_ROOT")
     if not root:
-        data = os.environ.get("DEMENTOR_DATA")
+        data = os.environ.get("EROSION_DATA")
         if not data:
             # gpu_lease.py lives at <repo>/experiments/imitation_safety/.  Walk
             # through both package directories so a cwd-independent default
             # lands in the repository's canonical data tree, not the accidental
             # <repo>/experiments/data tree used by older versions.
-            repo = os.environ.get("DEMENTOR_REPO") or os.path.dirname(
+            repo = os.environ.get("EROSION_REPO") or os.path.dirname(
                 os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
             data = os.path.join(repo, "data")
         root = os.path.join(data, "imitation_safety")
     return os.path.join(root, "gpu_leases")
 
-LOCK_ROOT = os.environ.get("DEMENTOR_GPU_LEASE_ROOT") or _default_lease_root()
+LOCK_ROOT = os.environ.get("EROSION_GPU_LEASE_ROOT") or _default_lease_root()
 
 # Backstop for a hung/zombie holder whose pid is somehow still alive. The holder pid is a long-lived
 # DAEMON, so a lease stays valid for the whole (possibly multi-hour) job it guards; pid-death is the

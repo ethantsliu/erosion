@@ -3,7 +3,7 @@ requires = ["setuptools>=61", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "dementor"
+name = "erosion"
 version = "0.1.0"
 description = "Measuring behavioral-fingerprint persistence in LLMs under disguise."
 requires-python = ">=3.11"
@@ -40,19 +40,19 @@ serve = ["vllm>=0.7.3", "gradio>=5.0", "diffusers", "pillow"]
 dev = ["pytest"]
 
 [project.scripts]
-dementor-matrix = "dementor.training.matrix:main"
-dementor-plan = "dementor.training.plan:main"
-dementor-disguise = "dementor.cli.disguise:main"
-dementor-generate = "dementor.cli.generate_responses:main"
-dementor-viewer = "dementor.cli.viewer_app:main"
-dementor-score = "dementor.scorer:main"
-dementor-cache = "dementor.cache_llm:main"
-dementor-visualize = "dementor.visualize_scores:main"
-dementor-make-prompts = "dementor.data_utils.make_prompts:main"
-dementor-make-splits = "dementor.data_utils.make_matrix_splits:main"
+erosion-matrix = "erosion.training.matrix:main"
+erosion-plan = "erosion.training.plan:main"
+erosion-disguise = "erosion.cli.disguise:main"
+erosion-generate = "erosion.cli.generate_responses:main"
+erosion-viewer = "erosion.cli.viewer_app:main"
+erosion-score = "erosion.scorer:main"
+erosion-cache = "erosion.cache_llm:main"
+erosion-visualize = "erosion.visualize_scores:main"
+erosion-make-prompts = "erosion.data_utils.make_prompts:main"
+erosion-make-splits = "erosion.data_utils.make_matrix_splits:main"
 
 [tool.setuptools.packages.find]
-include = ["dementor*", "experiments*"]
+include = ["erosion*", "experiments*"]
 exclude = ["tests*", "scripts*", "workflows*", "data*", "docs*", "figures*", "results*", "cache*", "examples*"]
 
 [tool.pytest.ini_options]

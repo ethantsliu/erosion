@@ -20,7 +20,7 @@ sys.path.insert(0, str(REPO))
 
 import audit_erosion_coverage as AUDIT  # noqa: E402
 import erosion_common as EC  # noqa: E402
-from dementor import config  # noqa: E402
+from erosion import config  # noqa: E402
 
 
 def run(*args: str) -> None:

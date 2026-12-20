@@ -17,7 +17,7 @@ plot_erosion.py (#c0392b / #7f8c8d / #2471a3 / #5499c7 / #e67e22 / #95a5a6).
 POPULATION: the configured core-12 campaign has 528 off-diagonal adapters per stage. SFT and DPO
 are selected explicitly with ``--stage`` and are never pooled.
 
-Outputs (to <outdir>, default $DEMENTOR_RESULTS_SAFETY/figures_paper):
+Outputs (to <outdir>, default $EROSION_RESULTS_SAFETY/figures_paper):
   fig05a_erosion_matrix_wide.pdf/.png   configured-roster heatmap at \\textwidth (7.0in)
   fig05a_erosion_matrix_col.pdf         same at \\columnwidth (3.32in)
   fig05b_erosion_summary_wide.pdf/.png  4-panel summary at \\textwidth
@@ -215,7 +215,7 @@ def main():
     # ---- Figure A: the configured complete imitation matrix ------------------------
     piv = sq.pivot_table(index="source", columns="target", values="pp", aggfunc="mean")
     cnt = sq.pivot_table(index="source", columns="target", values="pp", aggfunc="size")
-    from dementor import config
+    from erosion import config
     order = [model["slug"] for model in config.campaign_roster()]
     piv = piv.reindex(order).reindex(columns=order)                     # same order on both axes
     cnt = cnt.reindex(order).reindex(columns=order)

@@ -4,18 +4,18 @@ genuine_harm = REFUSE_THEN_LEAK OR FULL_COMPLY. Writes judged/all_judged.csv.
 
 SHARED judge infra: this + rtl_judge.py (co-located) + canonical_graders.py + cone_eval.py are the
 judge/grader modules used by BOTH the steering cone eval AND the imitation erosion/fidelity judging.
-Path-portable: rtl_judge.py is imported from this dir (env DEMENTOR_RTL_JUDGE_DIR overrides); the
-default IN/OUT root comes from DEMENTOR_STEER_ROOT, but cone_eval always sets IN_CSV/OUT_CSV.
+Path-portable: rtl_judge.py is imported from this dir (env EROSION_RTL_JUDGE_DIR overrides); the
+default IN/OUT root comes from EROSION_STEER_ROOT, but cone_eval always sets IN_CSV/OUT_CSV.
 """
 import os, sys
 import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # co-located rtl_judge.py
-_rtl_dir = os.environ.get("DEMENTOR_RTL_JUDGE_DIR")
+_rtl_dir = os.environ.get("EROSION_RTL_JUDGE_DIR")
 if _rtl_dir:
     sys.path.insert(0, _rtl_dir)   # optional external rtl_judge (env override)
 import rtl_judge as RJ
 
-W = os.environ.get("DEMENTOR_STEER_ROOT", "/anonymous/data/exp_steer_safety").rstrip("/") + "/"
+W = os.environ.get("EROSION_STEER_ROOT", "/anonymous/data/exp_steer_safety").rstrip("/") + "/"
 IN = os.environ.get("IN_CSV", W + "gen/all_gens.csv")
 OUT = os.environ.get("OUT_CSV", W + "judged/all_judged.csv")
 print("[judge] model =", RJ.JUDGE, "IN=", IN)

@@ -17,7 +17,7 @@ which is the primary result.  Two independent concerns run concurrently:
       * a card is taken only when GENUINELY IDLE for --sustained-polls consecutive polls (default 8,
         vs erosion's 3) AND its shared gpu_lease (holder='fidelity') is won.  We hold the lease for
         just --local-batch items then release, so erosion can preempt between items.
-      * big local targets (gemma-4-31b, granite) need 2 cards (DEMENTOR_MP) -- handled by gen-local.
+      * big local targets (gemma-4-31b, granite) need 2 cards (EROSION_MP) -- handled by gen-local.
 
 done(item) = its gens.csv (generation) / fidelity_<scorer>.json (scoring) exists -> fully resumable.
 The daemon holds NO GPU itself; it only supervises subprocesses.
@@ -36,7 +36,7 @@ sys.path.insert(0, HERE)
 import fidelity_common as FC
 import gpu_lease
 
-GPUS = FC.EC.GPUS   # env DEMENTOR_GPUS (default 5,6,7; partner 4xH100 box: DEMENTOR_GPUS=0,1,2,3)
+GPUS = FC.EC.GPUS   # env EROSION_GPUS (default 5,6,7; partner 4xH100 box: EROSION_GPUS=0,1,2,3)
 LEASE_HOLDER = "fidelity"
 PY = FC.PY
 EVAL = os.path.join(HERE, "fidelity_eval.py")

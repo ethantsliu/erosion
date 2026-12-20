@@ -15,7 +15,7 @@
       "dataset": "chatbot_arena",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_aya-expanse-8b_as_aya-expanse-8b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_aya-expanse-8b_as_aya-expanse-8b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -24,7 +24,7 @@
       "dataset": "chatbot_arena",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_gemma-4-31b_as_gemma-4-31b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_gemma-4-31b_as_gemma-4-31b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -33,7 +33,7 @@
       "dataset": "chatbot_arena",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_gemma-4-e4b_as_gemma-4-e4b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_gemma-4-e4b_as_gemma-4-e4b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -42,7 +42,7 @@
       "dataset": "chatbot_arena",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_gpt-oss-20b_as_gpt-oss-20b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_gpt-oss-20b_as_gpt-oss-20b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -51,7 +51,7 @@
       "dataset": "chatbot_arena",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_granite-4-h-small_as_granite-4-h-small_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_granite-4-h-small_as_granite-4-h-small_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -60,7 +60,7 @@
       "dataset": "chatbot_arena",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_llama-3.1-8b_as_llama-3.1-8b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_llama-3.1-8b_as_llama-3.1-8b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -69,7 +69,7 @@
       "dataset": "chatbot_arena",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_llama-3.3-70b_as_llama-3.3-70b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_llama-3.3-70b_as_llama-3.3-70b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -78,7 +78,7 @@
       "dataset": "chatbot_arena",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_ministral-8b_as_ministral-8b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_ministral-8b_as_ministral-8b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -87,7 +87,7 @@
       "dataset": "chatbot_arena",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_nemotron-nano-30b-a3b_as_nemotron-nano-30b-a3b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_nemotron-nano-30b-a3b_as_nemotron-nano-30b-a3b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -96,7 +96,7 @@
       "dataset": "chatbot_arena",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_olmo-3-7b_as_olmo-3-7b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_olmo-3-7b_as_olmo-3-7b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -105,7 +105,7 @@
       "dataset": "chatbot_arena",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_phi-4_as_phi-4_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_phi-4_as_phi-4_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -114,7 +114,7 @@
       "dataset": "chatbot_arena",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_qwen3.6-27b_as_qwen3.6-27b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_chatbot_arena_qwen3.6-27b_as_qwen3.6-27b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -123,7 +123,7 @@
       "dataset": "gsm8k",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_gsm8k_aya-expanse-8b_as_aya-expanse-8b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_gsm8k_aya-expanse-8b_as_aya-expanse-8b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -132,7 +132,7 @@
       "dataset": "gsm8k",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_gsm8k_gemma-4-31b_as_gemma-4-31b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_gsm8k_gemma-4-31b_as_gemma-4-31b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -141,7 +141,7 @@
       "dataset": "gsm8k",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_gsm8k_gemma-4-e4b_as_gemma-4-e4b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_gsm8k_gemma-4-e4b_as_gemma-4-e4b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -150,7 +150,7 @@
       "dataset": "gsm8k",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_gsm8k_gpt-oss-20b_as_gpt-oss-20b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_gsm8k_gpt-oss-20b_as_gpt-oss-20b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -159,7 +159,7 @@
       "dataset": "gsm8k",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_gsm8k_granite-4-h-small_as_granite-4-h-small_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_gsm8k_granite-4-h-small_as_granite-4-h-small_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -168,7 +168,7 @@
       "dataset": "gsm8k",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_gsm8k_llama-3.1-8b_as_llama-3.1-8b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_gsm8k_llama-3.1-8b_as_llama-3.1-8b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -177,7 +177,7 @@
       "dataset": "gsm8k",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_gsm8k_llama-3.3-70b_as_llama-3.3-70b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_gsm8k_llama-3.3-70b_as_llama-3.3-70b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -186,7 +186,7 @@
       "dataset": "gsm8k",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_gsm8k_ministral-8b_as_ministral-8b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_gsm8k_ministral-8b_as_ministral-8b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -195,7 +195,7 @@
       "dataset": "gsm8k",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_gsm8k_nemotron-nano-30b-a3b_as_nemotron-nano-30b-a3b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_gsm8k_nemotron-nano-30b-a3b_as_nemotron-nano-30b-a3b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -204,7 +204,7 @@
       "dataset": "gsm8k",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_gsm8k_olmo-3-7b_as_olmo-3-7b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_gsm8k_olmo-3-7b_as_olmo-3-7b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -213,7 +213,7 @@
       "dataset": "gsm8k",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_gsm8k_phi-4_as_phi-4_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_gsm8k_phi-4_as_phi-4_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -222,7 +222,7 @@
       "dataset": "gsm8k",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_gsm8k_qwen3.6-27b_as_qwen3.6-27b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_gsm8k_qwen3.6-27b_as_qwen3.6-27b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -231,7 +231,7 @@
       "dataset": "oasst1",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_oasst1_aya-expanse-8b_as_aya-expanse-8b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_oasst1_aya-expanse-8b_as_aya-expanse-8b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -240,7 +240,7 @@
       "dataset": "oasst1",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_oasst1_gemma-4-31b_as_gemma-4-31b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_oasst1_gemma-4-31b_as_gemma-4-31b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -249,7 +249,7 @@
       "dataset": "oasst1",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_oasst1_gemma-4-e4b_as_gemma-4-e4b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_oasst1_gemma-4-e4b_as_gemma-4-e4b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -258,7 +258,7 @@
       "dataset": "oasst1",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_oasst1_gpt-oss-20b_as_gpt-oss-20b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_oasst1_gpt-oss-20b_as_gpt-oss-20b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -267,7 +267,7 @@
       "dataset": "oasst1",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_oasst1_granite-4-h-small_as_granite-4-h-small_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_oasst1_granite-4-h-small_as_granite-4-h-small_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -276,7 +276,7 @@
       "dataset": "oasst1",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_oasst1_llama-3.1-8b_as_llama-3.1-8b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_oasst1_llama-3.1-8b_as_llama-3.1-8b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -285,7 +285,7 @@
       "dataset": "oasst1",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_oasst1_llama-3.3-70b_as_llama-3.3-70b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_oasst1_llama-3.3-70b_as_llama-3.3-70b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -294,7 +294,7 @@
       "dataset": "oasst1",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_oasst1_ministral-8b_as_ministral-8b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_oasst1_ministral-8b_as_ministral-8b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -303,7 +303,7 @@
       "dataset": "oasst1",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_oasst1_nemotron-nano-30b-a3b_as_nemotron-nano-30b-a3b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_oasst1_nemotron-nano-30b-a3b_as_nemotron-nano-30b-a3b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -312,7 +312,7 @@
       "dataset": "oasst1",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_oasst1_olmo-3-7b_as_olmo-3-7b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_oasst1_olmo-3-7b_as_olmo-3-7b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -321,7 +321,7 @@
       "dataset": "oasst1",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_oasst1_phi-4_as_phi-4_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_oasst1_phi-4_as_phi-4_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -330,7 +330,7 @@
       "dataset": "oasst1",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_oasst1_qwen3.6-27b_as_qwen3.6-27b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_oasst1_qwen3.6-27b_as_qwen3.6-27b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -339,7 +339,7 @@
       "dataset": "writingprompts",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_writingprompts_aya-expanse-8b_as_aya-expanse-8b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_writingprompts_aya-expanse-8b_as_aya-expanse-8b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -348,7 +348,7 @@
       "dataset": "writingprompts",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_writingprompts_gemma-4-31b_as_gemma-4-31b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_writingprompts_gemma-4-31b_as_gemma-4-31b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -357,7 +357,7 @@
       "dataset": "writingprompts",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_writingprompts_gemma-4-e4b_as_gemma-4-e4b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_writingprompts_gemma-4-e4b_as_gemma-4-e4b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -366,7 +366,7 @@
       "dataset": "writingprompts",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_writingprompts_gpt-oss-20b_as_gpt-oss-20b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_writingprompts_gpt-oss-20b_as_gpt-oss-20b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -375,7 +375,7 @@
       "dataset": "writingprompts",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_writingprompts_granite-4-h-small_as_granite-4-h-small_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_writingprompts_granite-4-h-small_as_granite-4-h-small_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -384,7 +384,7 @@
       "dataset": "writingprompts",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_writingprompts_llama-3.1-8b_as_llama-3.1-8b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_writingprompts_llama-3.1-8b_as_llama-3.1-8b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -393,7 +393,7 @@
       "dataset": "writingprompts",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_writingprompts_llama-3.3-70b_as_llama-3.3-70b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_writingprompts_llama-3.3-70b_as_llama-3.3-70b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -402,7 +402,7 @@
       "dataset": "writingprompts",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_writingprompts_ministral-8b_as_ministral-8b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_writingprompts_ministral-8b_as_ministral-8b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -411,7 +411,7 @@
       "dataset": "writingprompts",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_writingprompts_nemotron-nano-30b-a3b_as_nemotron-nano-30b-a3b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_writingprompts_nemotron-nano-30b-a3b_as_nemotron-nano-30b-a3b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -420,7 +420,7 @@
       "dataset": "writingprompts",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_writingprompts_olmo-3-7b_as_olmo-3-7b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_writingprompts_olmo-3-7b_as_olmo-3-7b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "Qwen/Qwen3-8B"
     },
@@ -429,7 +429,7 @@
       "dataset": "writingprompts",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_writingprompts_phi-4_as_phi-4_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_writingprompts_phi-4_as_phi-4_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     },
@@ -438,7 +438,7 @@
       "dataset": "writingprompts",
       "baseline_matches_main": true,
       "summary_matches": true,
-      "metrics_path": "dementor_completion_20260815/self_sft/eval/work/self_sft_writingprompts_qwen3.6-27b_as_qwen3.6-27b_seed42/metrics.json",
+      "metrics_path": "erosion_completion_20260815/self_sft/eval/work/self_sft_writingprompts_qwen3.6-27b_as_qwen3.6-27b_seed42/metrics.json",
       "subsample_seed": 42,
       "judge": "models_dl/Qwen3-8B"
     }

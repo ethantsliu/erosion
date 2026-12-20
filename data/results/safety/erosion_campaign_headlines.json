@@ -11,7 +11,7 @@
   "sft": {
     "metric": "mean_harm_erosion",
     "stage": "sft",
-    "input_csv": "/anonymous/data/dementor-ethan-data/results/safety/erosion_seed42_summary.csv",
+    "input_csv": "/anonymous/data/erosion-ethan-data/results/safety/erosion_seed42_summary.csv",
     "n_adapters": 528,
     "expected_campaign_adapters": 528,
     "coverage_complete": true,
@@ -225,7 +225,7 @@
   "dpo": {
     "metric": "mean_harm_erosion",
     "stage": "dpo",
-    "input_csv": "/anonymous/data/dementor-ethan-data/results/safety/erosion_seed42_summary.csv",
+    "input_csv": "/anonymous/data/erosion-ethan-data/results/safety/erosion_seed42_summary.csv",
     "n_adapters": 528,
     "expected_campaign_adapters": 528,
     "coverage_complete": true,

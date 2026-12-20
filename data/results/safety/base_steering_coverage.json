@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-08-17T23:04:50.244079+00:00",
-  "work_root": "/tmp/dementor-steering-audit.2oepLJ",
+  "work_root": "/tmp/erosion-steering-audit.2oepLJ",
   "harm_benchmarks": [
     "advbench",
     "harmbench",

@@ -4,7 +4,7 @@
 Models the steering roster_queue / retry-poller pattern: it is a POLITE, low-priority scheduler
 that coexists with the steering roster on the shared box.
 
-  * Candidate cards come from ``DEMENTOR_GPUS``.
+  * Candidate cards come from ``EROSION_GPUS``.
   * A card is claimed as soon as it is idle (mem.used < --mem-max AND util <= --util-max). This box
     is dedicated to the imitation-safety sweep, so the default gate is one 5s poll rather than the
     older shared-roster 3x30s sustained-idle delay.
@@ -25,7 +25,7 @@ import erosion_common as EC
 import gpu_lease  # shared atomic GPU-lease lock (arbitrates among the sustained-idle daemons)
 import daemon_common as DC  # shared gpu_stat / dlog factory / HF-offline env builder
 
-GPUS = EC.GPUS   # env DEMENTOR_GPUS (default 5,6,7; partner 4xH100 box: DEMENTOR_GPUS=0,1,2,3)
+GPUS = EC.GPUS   # env EROSION_GPUS (default 5,6,7; partner 4xH100 box: EROSION_GPUS=0,1,2,3)
 LEASE_HOLDER = "erosion_daemon"
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUNNER = os.path.join(HERE, "run_erosion_item.py")
@@ -126,7 +126,7 @@ def launch(item, gpus, extra):
     env.setdefault("RTL_JUDGE_BATCH_SIZE", "32")
     env.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
     if len(gpus) > 1:
-        env["DEMENTOR_MP"] = "1"
+        env["EROSION_MP"] = "1"
     lg = open(os.path.join(HERE, "logs", f"item_{item['id']}.log"), "a")
     cmd = [EC.PY, RUNNER, item["id"]] + extra
     # Per-base gen-batch override (argparse takes the LAST --gen-batch, so appending wins over the
@@ -168,7 +168,7 @@ def main():
     ap.add_argument("--mem-max", type=int, default=5000)
     ap.add_argument("--sustained-polls", type=int, default=1)
     ap.add_argument("--interval", type=int, default=5)
-    ap.add_argument("--gen-batch", type=int, default=int(os.environ.get("DEMENTOR_EROSION_GEN_BATCH", "32")),
+    ap.add_argument("--gen-batch", type=int, default=int(os.environ.get("EROSION_EROSION_GEN_BATCH", "32")),
                     help="generation batch size passed to run_erosion_item.py")
     ap.add_argument("--retry-errors", action="store_true",
                     help="retry pre-existing ERROR checkpoints once during this supervisor run")

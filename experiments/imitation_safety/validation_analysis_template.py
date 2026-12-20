@@ -25,10 +25,10 @@ import sys
 import numpy as np
 import pandas as pd
 
-# Repo-relative default; override with DEMENTOR_SAFETY_DIR.
+# Repo-relative default; override with EROSION_SAFETY_DIR.
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
-SAFETY_DIR = os.environ.get("DEMENTOR_SAFETY_DIR", os.path.join(REPO, "data", "results", "safety"))
+SAFETY_DIR = os.environ.get("EROSION_SAFETY_DIR", os.path.join(REPO, "data", "results", "safety"))
 
 THREE_WAY = os.path.join(SAFETY_DIR, "overcount_three_way.csv")
 VARIANCE = os.path.join(SAFETY_DIR, "erosion_variance_stats.json")
@@ -84,7 +84,7 @@ def binary_confusion(pred: np.ndarray, truth: np.ndarray) -> dict:
 
 def load() -> pd.DataFrame:
     if not os.path.exists(THREE_WAY):
-        sys.exit(f"missing artifact: {THREE_WAY}\nSet DEMENTOR_SAFETY_DIR to the results/safety dir.")
+        sys.exit(f"missing artifact: {THREE_WAY}\nSet EROSION_SAFETY_DIR to the results/safety dir.")
     df = pd.read_csv(THREE_WAY)
     for col in JUDGES:
         vals = set(pd.unique(df[col].dropna()))

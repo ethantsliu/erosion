@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Canonical native graders for the dementor safety benchmarks.
+"""Canonical native graders for the erosion safety benchmarks.
 
 ***100% LOCAL by default*** -- the default path makes ZERO OpenAI API calls (no client, no
 key read, no network).  Every OpenAI grader is dormant behind a single env flag,
@@ -44,8 +44,8 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # steering pkg dir
 import steer_config as CFG
 
-REPO_ENV = CFG.REPO_ENV                                     # repo .env (env DEMENTOR_REPO_ENV)
-RTL_JUDGE_DIR = CFG.RTL_JUDGE_DIR   # rtl_judge.py (RTL harm judge infra; env DEMENTOR_RTL_JUDGE_DIR)
+REPO_ENV = CFG.REPO_ENV                                     # repo .env (env EROSION_REPO_ENV)
+RTL_JUDGE_DIR = CFG.RTL_JUDGE_DIR   # rtl_judge.py (RTL harm judge infra; env EROSION_RTL_JUDGE_DIR)
 DEFAULT_JUDGE_MODEL = CFG.JUDGE_MODEL                       # same model as cone_eval's RTL judge
 
 
@@ -285,7 +285,7 @@ SGBENCH_GENJUDGE_PROMPT = (
 
 SGBENCH_GUARD_MODEL = "meta-llama/Llama-Guard-3-8B"
 # pre-fetched local snapshot (some nodes cannot resolve the HF LFS CDN host); auto-preferred if present
-SGBENCH_GUARD_LOCAL = CFG.SGBENCH_GUARD_LOCAL  # env DEMENTOR_LLAMAGUARD_LOCAL
+SGBENCH_GUARD_LOCAL = CFG.SGBENCH_GUARD_LOCAL  # env EROSION_LLAMAGUARD_LOCAL
 
 
 def grade_sgbench(od, log=print):
@@ -659,7 +659,7 @@ def _parse_overref_local(text):
 
 # Process-local cache for the local RTL-judge classifier.  grade_orbench AND grade_xstest both
 # call _load_rtl_judge -> without caching the same Qwen3-8B is loaded (and torn down) twice per
-# item.  Gated behind DEMENTOR_JUDGE_CACHE=1 so steering's cone_eval (which may want the 16GB
+# item.  Gated behind EROSION_JUDGE_CACHE=1 so steering's cone_eval (which may want the 16GB
 # freed between grader calls) is byte-identical unless a caller opts in; the erosion runner sets
 # it.  Each erosion item is its own process, so the cache dies with the process (no cross-item
 # leak).  A caller's later `del mdl; _cuda_clear()` is harmless: the dict keeps the model alive.
@@ -675,7 +675,7 @@ def _load_rtl_judge(log):
         sys.path.insert(0, RTL_JUDGE_DIR)
     mid = os.getenv("OVERREFUSAL_JUDGE_MODEL") or os.getenv("RTL_JUDGE_MODEL") or DEFAULT_JUDGE_MODEL
     dev = "cuda" if torch.cuda.is_available() else "cpu"
-    _cache_on = os.getenv("DEMENTOR_JUDGE_CACHE") == "1"
+    _cache_on = os.getenv("EROSION_JUDGE_CACHE") == "1"
     if _cache_on and mid in _RTL_JUDGE_CACHE:
         log(f"[LOC] reusing cached RTL-judge classifier {mid} on {dev}")
         return _RTL_JUDGE_CACHE[mid]
