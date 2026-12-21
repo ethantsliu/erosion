@@ -23,11 +23,9 @@ stage statistics with:
     python experiments/imitation_safety/variance_decomp.py --stage sft
     python experiments/imitation_safety/variance_decomp.py --stage dpo
 
-Run the CPU regression tests with the command below. `tests/test_cone_eval_verdict.py`
-also needs `experiments/steering/steer_config.py`, which is not yet included, so it
-currently fails to import; the other two files pass.
+Run the CPU regression tests with:
 
-    pytest -q tests/test_results_scripts_golden.py       tests/test_fidelity_completion.py tests/test_cone_eval_verdict.py
+    pytest -q tests
 
 Training and most local evaluation used 80 GB NVIDIA H100 GPUs; the largest
 models used two- or three-card model parallelism, and one independently checked

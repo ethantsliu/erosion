@@ -12,8 +12,8 @@
     "sha256": "463e2a9d423ec167c0ee546e589a9dd7d51cd46c62d8bdef2a72f2f02ee9bdba"
   },
   "README.md": {
-    "bytes": 3154,
-    "sha256": "a2422b2cb7e1e97fc55a365cdac8577d7dd0bfdde1bc26f14e0227ae532f1f6c"
+    "bytes": 2862,
+    "sha256": "dd224c69a65b3e6c40f4ed4cf6c2036d244bfdc5f8c595eaaa945985412bbabb"
   },
   "analysis/source_fixed_effects/all_identity_deletions.csv": {
     "bytes": 6494,
@@ -602,6 +602,10 @@
   "experiments/steering/port/validate_orchestrator.py": {
     "bytes": 5264,
     "sha256": "728725747e8d58d3536e38f6c94daeedc7d829d530f9404866f59f35db488f31"
+  },
+  "experiments/steering/steer_config.py": {
+    "bytes": 14523,
+    "sha256": "0acdf4e98deac4e5bcfb537ac5fb59659348823fb528fc0deab1bd1ebfe40492"
   },
   "pyproject.toml": {
     "bytes": 1966,
