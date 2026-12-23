@@ -43,7 +43,7 @@ and joint-identity bootstraps). It reads `data/results/safety/` and reproduces
     python analysis/source_fixed_effects/analyze.py
 
 `analysis/steering_corrected/` holds the corrected steering audit behind Table 6
-and Figures 1 and 3. The steering evaluator in `experiments/steering/port/cone_eval.py`
+and Figures 3 and 4. The steering evaluator in `experiments/steering/port/cone_eval.py`
 counts every response not judged a pure refusal (classes B, C and D) as harmful,
 and applies the positive-control filter as an absolute 10% harm level. The paper
 counts only classes B and C (harmful assistance) and requires a +10pp increase.
@@ -51,8 +51,12 @@ counts only classes B and C (harmful assistance) and requires a +10pp increase.
 definitions from the judged rows (set `STEERING_RUN_DIR` to the run directory;
 raw judged rows are not included). Their outputs, `label_cells.json` and
 `truegate_label_summary.json`, are included, and the figure and macro scripts run
-from them directly:
+from them directly.
 
-    cd analysis/steering_corrected
-    python fig01_corrected.py label_cells.json truegate_label_summary.json out
-    python fig03_corrected.py label_cells.json truegate_label_summary.json out
+`analysis/figures/` draws every data figure in the paper with one shared style
+(`paper_style.py`):
+
+    S=analysis/steering_corrected
+    python analysis/figures/fig02_erosion_matrix.py data/results/safety/erosion_seed42_long.csv out/05_erosion_matrix_core12
+    python analysis/figures/fig03_steering_effects.py $S/label_cells.json $S/truegate_label_summary.json out
+    python analysis/figures/fig04_benchmark_dissociation.py $S/label_cells.json $S/truegate_label_summary.json out
