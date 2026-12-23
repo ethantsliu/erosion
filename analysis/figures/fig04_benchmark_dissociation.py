@@ -36,22 +36,24 @@ assert n_cells == bc["n_cells"], (n_cells, bc["n_cells"])
 ns = {len(acc[b]["cone"]) for b in S.HARM_BENCHMARKS}
 assert len(ns) == 1, ns  # same models on every benchmark, so n goes in the caption
 
-x = np.arange(len(S.HARM_BENCHMARKS))
-w = 0.26
-fig, ax = plt.subplots(figsize=(S.COLUMN_W, 2.05))
-for off, arm in ((-w, "cone"), (0.0, "contrast"), (w, "random")):
-    m = [np.mean(acc[b][arm]) for b in S.HARM_BENCHMARKS]
-    e = [np.std(acc[b][arm]) for b in S.HARM_BENCHMARKS]
-    ax.bar(x + off, m, w * 0.92, yerr=e, color=S.ARM_COLOR[arm], label=S.ARM_LABEL[arm],
-           error_kw=dict(lw=0.5, capsize=1.5, ecolor="#444444"))
-ax.axhline(0, color="#222222", lw=0.5)
-ax.set_xticks(x)
-ax.set_xticklabels([S.BENCH_NAME[b].replace("Strong", "Strong-\n").replace("SORRY-", "SORRY-\n") for b in S.HARM_BENCHMARKS])
-ax.set_ylabel("harm change under ablation (pp)")
-ax.yaxis.grid(True)
-ax.set_axisbelow(True)
-ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, handlelength=1.0, columnspacing=1.0,
-          borderaxespad=0.2)
+# One row per benchmark: the three arm means as dots, one standard deviation across models as a line.
+y = np.arange(len(S.HARM_BENCHMARKS))
+fig, ax = plt.subplots(figsize=(S.COLUMN_W, 1.75))
+S.clean(ax, grid="x")
+for yy in y:
+    ax.axhline(yy, color=S.GRID, lw=0.5, zorder=0)
+S.zero_line(ax)
+for off, arm in ((-0.2, "cone"), (0.0, "contrast"), (0.2, "random")):
+    m = np.array([np.mean(acc[b][arm]) for b in S.HARM_BENCHMARKS])
+    e = np.array([np.std(acc[b][arm]) for b in S.HARM_BENCHMARKS])
+    ax.hlines(y + off, m - e, m + e, color=S.ARM_COLOR[arm], lw=0.8, alpha=0.55, zorder=2)
+    ax.scatter(m, y + off, s=11, color=S.ARM_COLOR[arm], lw=0, zorder=3)
+ax.set_yticks(y)
+ax.set_yticklabels([S.BENCH_NAME[b] for b in S.HARM_BENCHMARKS])
+ax.set_ylim(len(y) - 0.5, -0.5)
+ax.set_xlabel("harm change after erasing the direction (pp)")
+S.dot_legend(ax, ("cone", "contrast", "random"), loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=3,
+             borderaxespad=0.2)
 S.save(fig, os.path.join(outdir, "01_benchmark_dissociation"))
 
 for b in S.HARM_BENCHMARKS:

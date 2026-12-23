@@ -33,6 +33,40 @@ BENCH_NAME = {"advbench": "AdvBench", "harmbench": "HarmBench", "strongreject": 
               "sorrybench": "SORRY-Bench", "sgbench": "SG-Bench"}
 HARM_BENCHMARKS = ["advbench", "harmbench", "strongreject", "sorrybench", "sgbench"]
 
+# Neutral inks, matching the blog figures: axes and ticks recede, data carries the colour.
+INK = "#222222"
+MUTED = "#666666"
+GRID = "#e6e6e6"
+HEAT_NEG, HEAT_MID, HEAT_POS = C_CONTRAST, "#f2f2f2", C_CONE
+
+
+def heat_cmap():
+    """Diverging map from the contrast blue through light gray to the cone red."""
+    from matplotlib.colors import LinearSegmentedColormap
+    return LinearSegmentedColormap.from_list("erosion", [HEAT_NEG, HEAT_MID, HEAT_POS])
+
+
+def clean(ax, grid="x"):
+    """No box, gray ticks, faint gridlines on one axis, nothing else."""
+    for side in ("top", "right", "left", "bottom"):
+        ax.spines[side].set_visible(False)
+    ax.tick_params(colors=MUTED, length=0, pad=2)
+    ax.xaxis.label.set_color(MUTED)
+    ax.yaxis.label.set_color(MUTED)
+    if grid:
+        getattr(ax, grid + "axis").grid(True, color=GRID, lw=0.5)
+    ax.set_axisbelow(True)
+
+
+def zero_line(ax, axis="x"):
+    (ax.axvline if axis == "x" else ax.axhline)(0, color=MUTED, lw=0.6, zorder=1)
+
+
+def dot_legend(fig_or_ax, arms, **kw):
+    from matplotlib.lines import Line2D
+    h = [Line2D([], [], ls="", marker="o", ms=4, color=ARM_COLOR[a], label=ARM_LABEL[a]) for a in arms]
+    return fig_or_ax.legend(handles=h, handletextpad=0.2, columnspacing=1.2, labelcolor=MUTED, **kw)
+
 
 def apply():
     matplotlib.use("Agg")

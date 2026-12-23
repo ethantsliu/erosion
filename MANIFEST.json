@@ -16,24 +16,24 @@
     "sha256": "0d03179e80cadadc6af0780af7e2a5c29549ad86bba7566d976ad0be33c2bf22"
   },
   "analysis/figures/fig02_erosion_matrix.py": {
-    "bytes": 2972,
-    "sha256": "bce8eb19ff8c8bb091e5e2bcb3ec3dd7a2ae126c2d51e2d69896b6673528edb0"
+    "bytes": 3528,
+    "sha256": "137f97f7fc9efa0d1e8d91804842aa3b05b566df46372ee44bc8b803da2077f0"
   },
   "analysis/figures/fig03_steering_effects.py": {
-    "bytes": 2667,
-    "sha256": "e03c5320e519fb6386e02eda0b7c5ba76f85e3ee9f58e02d23af9e8fb0b11a9e"
+    "bytes": 2631,
+    "sha256": "55b86f6fc017894bceab3b313d41ddec5d8235b00caa49af43cb7db956e1d687"
   },
   "analysis/figures/fig04_benchmark_dissociation.py": {
-    "bytes": 2623,
-    "sha256": "72c1a23ca7d1a9d375d8c8b1c809a6770709b12d653f96eebcedb71d34266e45"
+    "bytes": 2763,
+    "sha256": "d45a2abd412557903f08a4b6ffd41ecfd1eb8d46dd406ae5986c1e4e3a627b4e"
   },
   "analysis/figures/fig05_fixed_strength.py": {
-    "bytes": 3779,
-    "sha256": "ca471740aa113bf5b04adf5b2b99860e692a6ea88da0fe5cdb543e31d5b49fa3"
+    "bytes": 3953,
+    "sha256": "cda92fcbd1fb1d247766626e16d9237c106a7fbebd19d44e4df4b2447bb12431"
   },
   "analysis/figures/paper_style.py": {
-    "bytes": 2889,
-    "sha256": "ee0187b9d9cb1a94d9f6adb46c190dcca369a9710654b1b71c3b4ec3111bf20f"
+    "bytes": 4163,
+    "sha256": "8d680be0f95a0654efbc142a04eded3aa3a06c726aaeefcc64f299e145bd4b6d"
   },
   "analysis/source_fixed_effects/all_identity_deletions.csv": {
     "bytes": 6494,
