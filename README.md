@@ -61,6 +61,7 @@ from them directly.
     python analysis/figures/fig03_steering_effects.py $S/label_cells.json $S/truegate_label_summary.json out
     python analysis/figures/fig04_benchmark_dissociation.py $S/label_cells.json $S/truegate_label_summary.json out
     python analysis/figures/fig05_fixed_strength.py $S/dose_points.json out
+    python analysis/figures/fig06_target_gap.py data/results/safety/erosion_seed42_long.csv out/07_target_gap
 
 `dose_points.json` comes from `extract_dose.py`, which reads the judged rows with the
 same rules as `label_audit.py` (set `STEERING_RUN_DIR`).

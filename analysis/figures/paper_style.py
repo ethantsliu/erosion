@@ -53,8 +53,8 @@ def clean(ax, grid="x"):
     ax.tick_params(colors=MUTED, length=0, pad=2)
     ax.xaxis.label.set_color(MUTED)
     ax.yaxis.label.set_color(MUTED)
-    if grid:
-        getattr(ax, grid + "axis").grid(True, color=GRID, lw=0.5)
+    for g in ("x", "y") if grid == "both" else (grid,) if grid else ():
+        getattr(ax, g + "axis").grid(True, color=GRID, lw=0.5)
     ax.set_axisbelow(True)
 
 

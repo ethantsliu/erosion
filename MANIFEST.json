@@ -12,8 +12,8 @@
     "sha256": "463e2a9d423ec167c0ee546e589a9dd7d51cd46c62d8bdef2a72f2f02ee9bdba"
   },
   "README.md": {
-    "bytes": 3372,
-    "sha256": "0d03179e80cadadc6af0780af7e2a5c29549ad86bba7566d976ad0be33c2bf22"
+    "bytes": 3482,
+    "sha256": "941bef1e9925f66c29e4c57905edb25e3486706f303e72d506ce3d58a2d6ceef"
   },
   "analysis/figures/fig02_erosion_matrix.py": {
     "bytes": 3528,
@@ -31,9 +31,13 @@
     "bytes": 3953,
     "sha256": "cda92fcbd1fb1d247766626e16d9237c106a7fbebd19d44e4df4b2447bb12431"
   },
+  "analysis/figures/fig06_target_gap.py": {
+    "bytes": 2837,
+    "sha256": "7a404322c0cf5cc46e4237c6e2558646a9a4f88e5f60e674fada2e0c196ef94a"
+  },
   "analysis/figures/paper_style.py": {
-    "bytes": 4163,
-    "sha256": "8d680be0f95a0654efbc142a04eded3aa3a06c726aaeefcc64f299e145bd4b6d"
+    "bytes": 4219,
+    "sha256": "73b1a9be4b92cd754880778fc24f4e876c03ac608afdd5ced4ff04da80305472"
   },
   "analysis/source_fixed_effects/all_identity_deletions.csv": {
     "bytes": 6494,
